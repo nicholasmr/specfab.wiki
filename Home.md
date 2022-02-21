@@ -12,22 +12,35 @@ lm, nlm_len = sf.init(8) # L=8 truncation is sufficient for most cases
 where `nlm_len=len(nlm)` (for an expansion series truncated at `L`), and `lm` is the list of integers (`l`,`m`) integers for each entry in the `nlm` vector.
 
 ### Notation
-* The second-order structure tensor ![f1] is `a2` (3x3 matrix)
-* The vector (array) of spectral expansion coefficients ![f2] is `nlm`
+* The second-order structure tensor `a2` (3x3 matrix) is <br> ![f1] 
+* The fourth-order structure tensor `a4` (3x3x3x3 tensor) is <br> ![f2]
+* The vector (array) of spectral expansion coefficients `nlm` is ![f3] 
 
-[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(2)}=\langle\bf{c}^2\rangle
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(2)}=\langle\bf{c}^2\rangle=\frac{1}{N}\sum_i\bf{c}_i\otimes\bf{c}_i
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(4)}=\langle\bf{c}^4\rangle=\frac{1}{N}\sum_i\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i
+[f3]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
 
 ## Converting between structure tensors and expansion coefficients
 Converting between spectral and tensorial representations is accomplished by:
 ```python
+nlm = np.zeros((nlm_len), dtype=np.complex64) # expansion coefficients psi_l^m (sorted 1D array)
+
 # a2 --> nlm
 a2 = np.diag([0.25,0.25,0.75]) # any second-order structure tensor (not necessarily diagonal)
-nlm = sf.a2_to_nlm(a2) # expansion coefficients psi_l^m (sorted 1D array)
+nlm[:6] = sf.a2_to_nlm(a2) # get l=2 expansion coefficients
 
 # nlm --> a2 
 a2 = sf.a2(nlm) 
+
+# a4 --> nlm
+#a4 = ...
+nlm[:16] = sf.a4_to_nlm(a4) # get l=2,4 expansion coefficients
+
+# nlm --> a4 
+a4 = sf.a4(nlm) 
 ```
+
+NOTE: If you have a discrete dataset of c-axis orientations, calculate `a4` to derive the spectral coefficients `nlm` as it contains more information about the fine-scale ODF structure (it also includes the information contained in `a2`).
 
 ## Plotting the ODF
 The orientation distribution function (ODF) can be plotted for a given `nlm` by:
@@ -94,17 +107,17 @@ plt.show()
 ## Bulk enhancement factors
 Bulk polycrystalline enhancement factors can be calculated as follows:
 ```python
-insert code
+insert code (will be done soon)
 ```
 
 ## Fabric evolution: Lattice rotation
-Strain-induce rotation of c-axes can be modelled given the velocity gradient tensor `ugrad`:
+Strain-induced rotation of c-axes can be modelled given the velocity gradient tensor `ugrad`:
 ```python
-insert code
+insert code (will be done soon)
 ```
 
 ## Fabric evolution: DDRX
 Discontinous dynamic recrystallization (DDRX) 
 ```python
-insert code
+insert code (will be done soon)
 ```
