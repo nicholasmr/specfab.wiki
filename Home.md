@@ -9,16 +9,19 @@ import numpy as np
 from specfabpy import specfabpy as sf
 lm, nlm_len = sf.init(8) # L=8 truncation is sufficient for most cases
 ```
-where `nlm_len=len(nlm)` (for an expansion series truncated at `L`), and `lm` is the list of integers (`l`,`m`) integers for each entry in the `nlm` vector.
+where 
+* `nlm_len=len(nlm)` is the number of complex expansion coefficients for a series truncated at `l=L`
+* `lm` is the list of integers (`l`,`m`) associated with each entry of the expansion-coefficient array `nlm` 
 
 ### Notation
-* The second-order structure tensor `a2` (3x3 matrix) is <br> ![f1] 
-* The fourth-order structure tensor `a4` (3x3x3x3 tensor) is <br> ![f2]
-* The vector (array) of spectral expansion coefficients `nlm` is ![f3] 
+* The array of complex expansion coefficients, ![f3] , is <br> `nlm` = ![f4]
+* The second-order structure tensor (3x3 matrix) is <br> `a2` = ![f1] 
+* The fourth-order structure tensor (3x3x3x3 tensor) is <br> `a4` = ![f2]
 
-[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(2)}=\langle\bf{c}^2\rangle=\frac{1}{N}\sum_i\bf{c}_i\otimes\bf{c}_i
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(4)}=\langle\bf{c}^4\rangle=\frac{1}{N}\sum_i\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(2)}=\langle\bf{c}^2\rangle=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(4)}=\langle\bf{c}^4\rangle=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i
 [f3]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
+[f4]: http://chart.apis.google.com/chart?cht=tx&chl=[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots]
 
 ## Converting between structure tensors and expansion coefficients
 Converting between spectral and tensorial representations is accomplished by:
