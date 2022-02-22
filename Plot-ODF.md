@@ -1,5 +1,9 @@
 The orientation distribution function (ODF) can be plotted for a given `nlm` by:
 ```python
+import numpy as np
+from specfabpy import specfabpy as sf
+lm, nlm_len = sf.init(4) # L=4 truncation is sufficient for many cases
+
 import scipy.special as sp
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
