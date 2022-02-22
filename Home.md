@@ -5,8 +5,9 @@
 The below demos require `specfabpy` and the latest version of `numpy` (see main README page).
 * [[ODF representation: structure tensors and expansion coefficients|Spectral-basis]]
 * [[Plotting ODFs|Plot-ODF]]
-* [[Strain-rate enhancement factors|Enhancement-factors]]
 * [[Fabric evolution processes|Fabric-evolution]]
+* [[Bulk strain-rate enhancement factors|Enhancement-factors]]
+* [[Bulk elasticity (not yet available)|Elasticity]]
 * [[Rheologies|Rheologies]]
 
 ## Initialization
