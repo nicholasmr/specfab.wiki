@@ -18,20 +18,21 @@ from specfabpy import specfabpy as sf
 lm, nlm_len = sf.init(4) # L=4 truncation is sufficient for many cases
 ```
 where the returned values are
-* `nlm_len=len(nlm)` is the number of complex expansion coefficients, ![f3], when the series is truncated at `l=L`
-* `lm` is the list of integers (`l`,`m`) associated with each ![f3] in the expansion-coefficient array `nlm` 
+* `nlm_len=len(nlm)` is the number of complex expansion coefficients, ![psilm], when the series is truncated at `l=L`
+* `lm` is the list of integers (`l`,`m`) associated with each ![psilm] in the expansion-coefficient array `nlm` 
 
 ## Notation
 * The grain number distribution is in orientation space is <br> ![psi]
 * The grain orientation distribution function (ODF) is the normalized number distribution <br> ![ODF] where ![Ndef]
-* The array of complex expansion coefficients is <br> `nlm` = ![f4]
-* The second-order structure tensor (3x3 matrix) is <br> `a2` = ![f1] 
-* The fourth-order structure tensor (3x3x3x3 tensor) is <br> `a4` = ![f2]
+* The array of complex expansion coefficients is <br> `nlm` = ![nlm]
+* The second-order structure tensor (3x3 matrix) is <br> `a2` = ![a2] 
+* The fourth-order structure tensor (3x3x3x3 tensor) is <br> `a4` = ![a4]
 
+[psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
 [psi]: http://chart.apis.google.com/chart?cht=tx&chl=\psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi)
 [ODF]: http://chart.apis.google.com/chart?cht=tx&chl=\mathrm{ODF}=\psi(\theta,\phi)/N
 [Ndef]: http://chart.apis.google.com/chart?cht=tx&chl=N=\int_{S^2}{\psi}d\Omega=\sqrt{4\pi}\psi_0^0
-[f1]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(2)}=\langle\bf{c}^2\rangle=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(4)}=\langle\bf{c}^4\rangle=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i
-[f3]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
-[f4]: http://chart.apis.google.com/chart?cht=tx&chl=[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}]
+
+[a2]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(2)}=\langle\bf{c}^2\rangle=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i
+[a4]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(4)}=\langle\bf{c}^4\rangle=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i
+[nlm]: http://chart.apis.google.com/chart?cht=tx&chl=[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}]
