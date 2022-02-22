@@ -20,7 +20,7 @@ where
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(2)}=\langle\bf{c}^2\rangle=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(4)}=\langle\bf{c}^4\rangle=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i
 [f3]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
-[f4]: http://chart.apis.google.com/chart?cht=tx&chl=[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots]
+[f4]: http://chart.apis.google.com/chart?cht=tx&chl=[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}]
 
 ## Converting between structure tensors and expansion coefficients
 Converting between spectral and tensorial representations is accomplished by:
