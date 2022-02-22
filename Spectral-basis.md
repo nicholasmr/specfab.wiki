@@ -1,4 +1,4 @@
-Converting between spectral and tensorial representations is accomplished by:
+Converting between spectral and tensorial representations is done by:
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
