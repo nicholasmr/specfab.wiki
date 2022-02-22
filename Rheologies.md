@@ -1,7 +1,49 @@
 Different anisotropic power-law rheologies are supported both in forward ![fwdrheology] and inverse ![invrheology] form, where ![strainrate] and ![stress] are the strain-rate and stress tensors, respectively.
 These can be accessed as follows:
 ```python
-code to be inserted
+import numpy as np
+from specfabpy import specfabpy as sf
+lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case, though spectral-space formulation is not used at all here
+
+#---------------------
+# Isotropic rheology (e.g. Glen's flow law in glaciology)
+#---------------------
+# A: flow rate factor
+# n: powerlaw exponent
+D = sf.eps_of_tau__isotropic(S, A, n) 
+S = sf.tau_of_eps__isotropic(D, A, n) 
+
+#---------------------
+# Transversely isotropic rheology
+#---------------------
+# A:   flow rate factor
+# n:   powerlaw exponent
+# m:   rotational symmetry axis
+# Emm: bulk enhancement for compression along m
+# Emt: bulk enhancement for shear in the plane perpendicular to m
+# ... where Emm and Emt can be calculated using sf.Eeiej() (see corresponding demo)
+D = sf.eps_of_tau__tranisotropic(S, A, n, m, Emm, Emt) 
+S = sf.tau_of_eps__tranisotropic(D, A, n, m, Emm, Emt) 
+
+#---------------------
+# Orthotropic rheology
+#---------------------
+# A:        flow rate factor
+# n:        powerlaw exponent
+# m1,m2,m3: axes of reflectional symmetry
+# Eij:      bulk enhancement factor matrix (for a definition, see demo for sf.Eeiej())
+#---------------------
+# Full (unapproximated) rheology
+D = sf.eps_of_tau__orthotropic(S, A, n, m1,m2,m3, Eij) 
+S = sf.tau_of_eps__orthotropic(D, A, n, m1,m2,m3, Eij) 
+#---------------------
+# Martin's approximation
+D = sf.eps_of_tau__orthotropic_Martin(S, A, n, m1,m2,m3, Eij) 
+S = sf.tau_of_eps__orthotropic_Martin(D, A, n, m1,m2,m3, Eij) 
+#---------------------
+# Pettit's approximation
+D = sf.eps_of_tau__orthotropic_Pettit(S, A, n, m1,m2,m3, Eij) 
+S = sf.tau_of_eps__orthotropic_Pettit(D, A, n, m1,m2,m3, Eij) 
 ```
 [strainrate]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{D}
 [stress]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{S}
