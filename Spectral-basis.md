@@ -19,4 +19,6 @@ nlm[:] = sf.a4_to_nlm(a2, a4) # get l=2,4 expansion coefficients
 a4 = sf.a4(nlm) 
 ```
 
-*Note:* If you wish to determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure, ![f3] for `l<=4`, which includes the information contained in `a2`.
+*Note:* If you wish to determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure, ![psilm] for `l<=4`, which includes the information contained in `a2`.
+
+[psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
