@@ -1,8 +1,7 @@
 # specfabpy demos
 
 The below demos require `specfabpy` and the latest version of `numpy` (see main README page).
-
-Once installed, load the requires packaged and initialize `specfabpy` by running
+Once installed, load the packages and initialize `specfabpy` by running
 
 ```python
 import numpy as np
@@ -10,11 +9,11 @@ from specfabpy import specfabpy as sf
 lm, nlm_len = sf.init(8) # L=8 truncation is sufficient for most cases
 ```
 where 
-* `nlm_len=len(nlm)` is the number of complex expansion coefficients for a series truncated at `l=L`
-* `lm` is the list of integers (`l`,`m`) associated with each entry of the expansion-coefficient array `nlm` 
+* `nlm_len=len(nlm)` is the number of complex expansion coefficients, ![f3], when the series is truncated at `l=L`
+* `lm` is the list of integers (`l`,`m`) associated with each ![f3] in the expansion-coefficient array `nlm` 
 
 ### Notation
-* The array of complex expansion coefficients, ![f3] , is <br> `nlm` = ![f4]
+* The array of complex expansion coefficients is <br> `nlm` = ![f4]
 * The second-order structure tensor (3x3 matrix) is <br> `a2` = ![f1] 
 * The fourth-order structure tensor (3x3x3x3 tensor) is <br> `a4` = ![f2]
 
@@ -43,7 +42,7 @@ nlm[:16] = sf.a4_to_nlm(a4) # get l=2,4 expansion coefficients
 a4 = sf.a4(nlm) 
 ```
 
-NOTE: If you have a discrete dataset of c-axis orientations, calculate `a4` to derive the spectral coefficients `nlm` as it contains more information about the fine-scale ODF structure (it also includes the information contained in `a2`).
+*Note:* If you wish to determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure, ![f3] for `l<=4`, which includes the information contained in `a2`.
 
 ## Plotting the ODF
 The orientation distribution function (ODF) can be plotted for a given `nlm` by:
