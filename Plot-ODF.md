@@ -1,4 +1,3 @@
-## Plotting the ODF
 The orientation distribution function (ODF) can be plotted for a given `nlm` by:
 ```python
 import scipy.special as sp
