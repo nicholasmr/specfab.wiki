@@ -65,3 +65,8 @@ for tt in np.arange(1,Nt):
 # To plot the ODF at time-step tt, use plot_ODF(nlm[tt,:], lm, ax, geo) (see the corresponding demo)
 # To derive the a2 structure tensor at time-step tt, use sf.a2(nlm[tt,:]) (see the corresponding demo)
 ```
+
+#### Plotting decay rates
+If you are interested in plotting the orientation-dependent decay rates, ![decayrate], see the demo in `demo/ddrx-decayrate`
+
+[decayrate]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma
