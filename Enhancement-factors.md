@@ -4,6 +4,10 @@ The polycrystal is modelled as an ensemble of interactionless monocrystals that 
 
 The enhancement factors can be calculated as follows:
 ```python
+import numpy as np
+from specfabpy import specfabpy as sf
+lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case
+
 ### Make synthetic ODF
 # Suppose the fabric is unidirectional with all c-axes aligned in z-direction
 p = np.array([0,0,1]) # unidirectional fabric aligned with the z-direction
