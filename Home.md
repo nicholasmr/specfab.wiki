@@ -7,7 +7,7 @@ The below demos require `specfabpy` and the latest version of `numpy` (see main 
 * [[Plotting ODFs|Plot-ODF]]
 * [[Fabric evolution processes|Fabric-evolution]]
 * [[Bulk strain-rate enhancement factors|Enhancement-factors]]
-* [[Bulk elasticity (not yet available)|Elasticity]]
+* [[Bulk elasticity|Elasticity]]
 * [[Rheologies|Rheologies]]
 
 ## Initialization
