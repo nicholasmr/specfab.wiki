@@ -6,7 +6,7 @@ Once installed, load the packages and initialize `specfabpy` by running
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
-lm, nlm_len = sf.init(8) # L=8 truncation is sufficient for most cases
+lm, nlm_len = sf.init(4) # L=4 truncation is sufficient for many cases
 ```
 where 
 * `nlm_len=len(nlm)` is the number of complex expansion coefficients, ![f3], when the series is truncated at `l=L`
@@ -27,18 +27,20 @@ Converting between spectral and tensorial representations is accomplished by:
 ```python
 nlm = np.zeros((nlm_len), dtype=np.complex64) # expansion coefficients psi_l^m (sorted 1D array)
 
-# a2 --> nlm
-a2 = np.diag([0.25,0.25,0.75]) # any second-order structure tensor (not necessarily diagonal)
+### a2 
+# a2 to nlm
+a2 = np.diag([0.0,0.25,0.75]) # any second-order structure tensor (not necessarily diagonal)
 nlm[:6] = sf.a2_to_nlm(a2) # get l=2 expansion coefficients
-
-# nlm --> a2 
+# nlm to a2 
 a2 = sf.a2(nlm) 
 
-# a4 --> nlm
-#a4 = ...
-nlm[:16] = sf.a4_to_nlm(a4) # get l=2,4 expansion coefficients
-
-# nlm --> a4 
+### a4
+# a4 to nlm
+p = np.array([0,0,1]) # unidirectional fabric where all c-axes are aligned with the z-direction
+a2 = np.einsum('i,j', p,p) # a2 if psi = deltafunc(r-p) 
+a4 = np.einsum('i,j,k,l', p,p,p,p) # a4 if psi = deltafunc(r-p) 
+nlm[:] = sf.a4_to_nlm(a2, a4) # get l=2,4 expansion coefficients
+# nlm to a4 
 a4 = sf.a4(nlm) 
 ```
 
@@ -107,9 +109,32 @@ plt.show()
 ```
 
 ## Bulk enhancement factors
-Bulk polycrystalline enhancement factors can be calculated as follows:
+Bulk polycrystalline enhancement factors given `a4` (or `a2`) can be calculated as follows for a linear combination of Taylor and Sachs homogenization schemes:
 ```python
-insert code (will be done soon)
+### Make synthetic ODF
+# Suppose the fabric is unidirectional with all c-axes aligned in z-direction
+p = np.array([0,0,1]) # unidirectional fabric aligned with the z-direction
+# ...then psi = deltafunc(r-p), and therefore (Rathmann et al., 2021)
+a2 = np.einsum('i,j', p,p) # outer product
+a4 = np.einsum('i,j,k,l', p,p,p,p) # outer product
+# ...and the expansion coefficients are given by
+nlm = np.zeros((nlm_len), dtype=np.complex64) # expansion coefficients
+#nlm[:6] = sf.a2_to_nlm(a2) # using a2 only gives different behaviour
+nlm[:15] = sf.a4_to_nlm(a2, a4)
+
+### Coordinate basis vectors for enhancement-factor matrix
+(e1,e2,e3, eigvals) = sf.frame(nlm, 'e') # a2 eigen basis
+#(e1,e2,e3) = (np.array([1,0,0]),np.array([0,1,0]),np.array([0,0,1])) # x,y,z cartesian basis
+
+### Transversely isotropic monocrystal parameters for ice
+# Here the linear model by Rathmann & Lilien (2021) is used
+nprime = 1      # n'=1 => linear grain rheology
+Ecc    = 1      # Enhancement factor for compression along c-axis
+Eca    = 1e3    # Enhancement factor for shear parallel to basal plane
+alpha  = 0.0125 # Taylor--Sachs weight
+
+### Calculate enhancement-factor matrix in the basis (e1,e2,e3)
+Eij = sf.Eeiej(nlm, e1,e2,e3, Ecc,Eca,alpha,nprime) # 3x3 matrix
 ```
 
 ## Fabric evolution: Lattice rotation
