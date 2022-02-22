@@ -1,5 +1,8 @@
 Converting between spectral and tensorial representations is accomplished by:
 ```python
+import numpy as np
+from specfabpy import specfabpy as sf
+lm, nlm_len = sf.init(4) # L=4 truncation is sufficient for many cases
 nlm = np.zeros((nlm_len), dtype=np.complex64) # expansion coefficients
 
 ### a2 
