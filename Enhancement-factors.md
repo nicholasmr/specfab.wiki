@@ -23,7 +23,7 @@ nlm[:15] = sf.a4_to_nlm(a2, a4)
 # Here the linear model by Rathmann & Lilien (2021) is used
 nprime = 1      # n'=1 => linear grain rheology
 Ecc    = 1      # Enhancement factor for compression along c-axis
-Eca    = 1e4    # Enhancement factor for shear parallel to basal plane
+Eca    = 1e3    # Enhancement factor for shear parallel to basal plane
 alpha  = 0.0125 # Taylor--Sachs weight
 
 ### Calculate enhancement-factor matrix in the basis (e1,e2,e3)
