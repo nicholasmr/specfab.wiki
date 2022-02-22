@@ -1,4 +1,4 @@
-Bulk polycrystalline enhancement factors for (e.g.) a linear combination of Taylor and Sachs homogenization schemes can be calculated given `a4` (or `a2`):
+Bulk polycrystalline strain-rate enhancement factors for (e.g.) a linear combination of Taylor and Sachs homogenization schemes can be calculated given `a4` (or `a2`):
 ```python
 ### Make synthetic ODF
 # Suppose the fabric is unidirectional with all c-axes aligned in z-direction
