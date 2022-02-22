@@ -1,4 +1,4 @@
-Specfab contains various anisotropic power-law rheologies in both forward ![fwdrheology] and ![invrheology] forms, where ![strainrate] and ![stress] are the strain-rate and stress tensors, respectively.
+Different anisotropic power-law rheologies are supported both in forward ![fwdrheology] and inverse ![invrheology] form, where ![strainrate] and ![stress] are the strain-rate and stress tensors, respectively.
 These can be accessed as follows:
 ```python
 code to be inserted
