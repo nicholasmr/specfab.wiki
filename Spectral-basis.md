@@ -1,4 +1,3 @@
-## Converting between structure tensors and expansion coefficients
 Converting between spectral and tensorial representations is accomplished by:
 ```python
 nlm = np.zeros((nlm_len), dtype=np.complex64) # expansion coefficients
