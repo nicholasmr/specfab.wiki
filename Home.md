@@ -1,4 +1,4 @@
-# specfab Python demos
+# Python demos
 
 ## List of demos
 
@@ -22,10 +22,15 @@ where the returned values are
 * `lm` is the list of integers (`l`,`m`) associated with each ![f3] in the expansion-coefficient array `nlm` 
 
 ## Notation
+* The grain number distribution is in orientation space is <br> ![psi]
+* The grain orientation distribution function (ODF) is the normalized number distribution <br> ![ODF] where ![Ndef]
 * The array of complex expansion coefficients is <br> `nlm` = ![f4]
 * The second-order structure tensor (3x3 matrix) is <br> `a2` = ![f1] 
 * The fourth-order structure tensor (3x3x3x3 tensor) is <br> `a4` = ![f2]
 
+[psi]: http://chart.apis.google.com/chart?cht=tx&chl=\psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi)
+[ODF]: http://chart.apis.google.com/chart?cht=tx&chl=\mathrm{ODF}=\psi(\theta,\phi)/N
+[Ndef]: http://chart.apis.google.com/chart?cht=tx&chl=N=\int_{S^2}{\psi}d\Omega=\sqrt{4\pi}\psi_0^0
 [f1]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(2)}=\langle\bf{c}^2\rangle=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i
 [f2]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{a}^{(4)}=\langle\bf{c}^4\rangle=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i
 [f3]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
