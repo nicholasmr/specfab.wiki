@@ -1,4 +1,4 @@
-# specfabpy demos
+# specfab Python module demos
 
 The below demos require `specfabpy` and the latest version of `numpy` (see main README page).
 Once installed, load the packages and initialize `specfabpy` by running
