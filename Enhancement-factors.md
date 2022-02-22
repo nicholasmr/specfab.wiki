@@ -10,8 +10,8 @@ lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case
 
 ### Make synthetic ODF
 # Suppose the fabric is unidirectional with all c-axes aligned in z-direction
-p = np.array([0,0,1]) # unidirectional fabric aligned with the z-direction
 # ...then psi = deltafunc(r-p), and therefore (Rathmann et al., 2021)
+p = np.array([0,0,1]) 
 a2 = np.einsum('i,j', p,p) # outer product
 a4 = np.einsum('i,j,k,l', p,p,p,p) # outer product
 # ...and the expansion coefficients are given by
