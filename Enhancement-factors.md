@@ -1,4 +1,8 @@
-Bulk polycrystalline strain-rate enhancement factors for (e.g.) a linear combination of Taylor and Sachs homogenization schemes can be calculated given `a4` (or `a2`):
+Bulk polycrystalline strain-rate enhancement factors ![Eij] for (e.g.) a linear combination of Taylor and Sachs homogenization schemes (assuming a constant strain-rate or stress over the polycrystal, respectively) can be calculated given `a4` (or `a2`).
+
+The polycrystal is modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology.
+
+The enhancement factors can be calculated as follows:
 ```python
 ### Make synthetic ODF
 # Suppose the fabric is unidirectional with all c-axes aligned in z-direction
@@ -25,3 +29,5 @@ alpha  = 0.0125 # Taylor--Sachs weight
 ### Calculate enhancement-factor matrix in the basis (e1,e2,e3)
 Eij = sf.Eeiej(nlm, e1,e2,e3, Ecc,Eca,alpha,nprime) # 3x3 matrix
 ```
+
+[Eij]: http://chart.apis.google.com/chart?cht=tx&chl=E_{ij}
