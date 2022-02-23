@@ -1,4 +1,4 @@
-Different anisotropic power-law rheologies are supported in both forward ![fwdrheology] and inverse ![invrheology] form, where ![strainrate] and ![stress] are the strain-rate and stress tensors, respectively.
+Different anisotropic power-law rheologies are supported in both forward ![fwdrheology] and inverse ![invrheology] form, where ![strainrate] and ![stress] are the 3x3 strain-rate and stress tensors, respectively.
 These can be accessed as follows:
 ```python
 import numpy as np
