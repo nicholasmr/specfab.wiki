@@ -2,7 +2,7 @@
 
 ## List of demos
 
-The below demos require `specfabpy` and the latest version of `numpy` (see main README page).
+The below demos require `specfabpy` and the latest version of `numpy` (see main [README page](https://github.com/nicholasmr/specfab#installation)).
 * [[ODF representation: structure tensors and expansion coefficients|Spectral-basis]]
 * [[Plotting ODFs|Plot-ODF]]
 * [[Fabric evolution processes|Fabric-evolution]]
@@ -20,7 +20,7 @@ lm, nlm_len = sf.init(4) # L=4 truncation is sufficient for many cases
 ```
 where the returned values are
 * `nlm_len=len(nlm)` is the number of complex expansion coefficients, ![psilm], when the series is truncated at `l=L`
-* `lm` is the list of integers (`l`,`m`) associated with each ![psilm] in the expansion-coefficient array `nlm` 
+* `lm` is the list of integers (`l`,`m`) associated with each ![psilm] in the expansion-coefficient array `nlm`
 
 ## Notation
 * The grain number distribution is in orientation space is <br> ![psi]
