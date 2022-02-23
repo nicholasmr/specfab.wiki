@@ -47,8 +47,8 @@ def plot_ODF(nlm, lm, ax, geo, cmap='Greys', cblabel='$\psi/N$ (ODF)', lvls=np.l
     
 # Make synthetic ODF
 a2 = np.diag([0.0,0.5,0.5]) # an arbitrary a2
-nlm = np.zeros((nlm_len), dtype=np.complex64) # expansion coefficients psi_l^m (sorted 1D array)
-nlm[:6] = sf.a2_to_nlm(a2) # a2 contains only information about the lowest-order harmonics l=0,2
+nlm = np.zeros((nlm_len), dtype=np.complex64) # array of expansion coefficients
+nlm[:6] = sf.a2_to_nlm(a2) # a2 contains information about the lowest-order harmonics l=2 only
 
 # Setup figure
 fig = plt.figure(figsize=(3,4))
