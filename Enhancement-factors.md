@@ -1,4 +1,4 @@
-Bulk polycrystalline strain-rate enhancement factors ![Eij] for (e.g.) a linear combination of Taylor and Sachs homogenization schemes (assuming a constant strain-rate or stress over the polycrystal, respectively) can be calculated given `a4` (or `a2`).
+Bulk polycrystalline strain-rate enhancement factors ![Eij] for a linear combination of Taylor and Sachs homogenization schemes (Rathmann and Lilien, 2021)&mdash;i.e. assuming a constant strain-rate or stress over the polycrystal, respectively&mdash;can be calculated given `a4` (or `a2`).
 
 The polycrystal is modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology.
 
@@ -10,13 +10,13 @@ lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case
 
 ### Make synthetic ODF
 # Suppose the fabric is unidirectional with all c-axes aligned in z-direction
-# ...then psi = deltafunc(r-p), and therefore (Rathmann et al., 2021)
+# ...then ODF = deltafunc(r-p), and therefore (Rathmann et al., 2021)
 p = np.array([0,0,1]) 
-a2 = np.einsum('i,j', p,p) # outer product
-a4 = np.einsum('i,j,k,l', p,p,p,p) # outer product
+a2 = np.einsum('i,j', p,p) # Outer product
+a4 = np.einsum('i,j,k,l', p,p,p,p) # Outer product
 # ...and the expansion coefficients are given by
-nlm = np.zeros((nlm_len), dtype=np.complex64) # expansion coefficients
-#nlm[:6] = sf.a2_to_nlm(a2) # using a2 only gives different behaviour
+nlm = np.zeros((nlm_len), dtype=np.complex64) # Array of expansion coefficients
+#nlm[:6] = sf.a2_to_nlm(a2) # Using a2 only gives different behaviour
 nlm[:15] = sf.a4_to_nlm(a2, a4)
 
 ### Coordinate basis vectors for enhancement-factor matrix
