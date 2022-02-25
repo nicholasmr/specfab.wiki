@@ -32,6 +32,7 @@ alpha  = 0.0125 # Taylor--Sachs weight
 
 ### Calculate enhancement-factor matrix in the basis (e1,e2,e3)
 Eij = sf.Eeiej(nlm, e1,e2,e3, Ecc,Eca,alpha,nprime) # 3x3 matrix
+# Eij[0,0] is the longitudinal enhancement along e1, Eij[0,1] is the e1--e2 shear enhancement, and so on.
 ```
 
 [Eij]: http://chart.apis.google.com/chart?cht=tx&chl=E_{ij}
