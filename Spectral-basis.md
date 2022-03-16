@@ -68,8 +68,8 @@ nlm[0:6] = sf.a2_to_nlm(a2) # l=2 expansion coefficients for corresponding ODF (
 # Assumes L=<4, larger L not yet implemented.
 theta = np.deg2rad(-45) 
 phi   = np.deg2rad(45)
-nlm_rot1 = sf.rotate_nlm4(nlm[0,:], theta, 0) # first rotate around y axis in x--z plane
-nlm_rot2 = sf.rotate_nlm4(nlm[1,:], 0, phi)   # next rotate around z axis in x--y plane 
+nlm_rot1 = sf.rotate_nlm4(nlm, theta, 0) # first rotate around y axis in x--z plane
+nlm_rot2 = sf.rotate_nlm4(nlm_rot1, 0, phi)   # next rotate around z axis in x--y plane 
 # nlm and nlm_rot* can now be plotted and compared (see ODF plotting demo)
 ```
 ![nlmrot] 
