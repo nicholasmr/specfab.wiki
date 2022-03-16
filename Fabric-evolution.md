@@ -1,5 +1,10 @@
 The below demos show how fabric evolution may be modelled for material parcel (polycrystal) in a Lagrangian frame by prescribing the experienced velocity-gradient and stress tensor history.
 
+For example, in Rathmann and Lilien (2022) we model a shearing ice parcel subject first to lattice rotation, next DDRX:
+
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/rheology-compare/rheology-compare-ss.png|width=600px]]
+
+
 ## Lattice rotation
 Strain-induced rotation of c-axes (Rathmann et al, 2021; Svendsen and Hutter, 1996) can be modelled given a velocity gradient tensor `ugrad`:
 ```python
