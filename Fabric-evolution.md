@@ -6,7 +6,7 @@ For example, in Rathmann and Lilien (2022) we model a shearing ice parcel subjec
 
 
 ## Lattice rotation
-Strain-induced rotation of c-axes (Rathmann et al, 2021; Svendsen and Hutter, 1996) can be modelled given a velocity gradient tensor `ugrad`:
+Strain-induced rotation of c-axes (Rathmann et al, 2021; Svendsen and Hutter, 1996) can be modelled given a velocity gradient tensor `ugrad` (see also `demo/fabric-evolution`):
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
@@ -34,7 +34,8 @@ for tt in np.arange(1,Nt):
     dndt_REG    = sf.dndt_REG(nlm_prev, D)      # Regularization operator (nlm_len x nlm_len matrix)
     dndt        = dndt_LATROT + dndt_REG
     nlm[tt,:] = nlm_prev + dt*np.matmul(dndt, nlm_prev) # Complete Euler step
-    
+    nlm[tt,:] = sf.apply_bounds(nlm[tt,:]) # Apply spectral bounds if needed
+
 # To plot the ODF at time-step tt, use plot_ODF(nlm[tt,:], lm, ax, geo) (see the corresponding demo)
 # To derive the a2 structure tensor at time-step tt, use sf.a2(nlm[tt,:]) (see the corresponding demo)
 ```
@@ -66,7 +67,8 @@ for tt in np.arange(1,Nt):
     nlm_prev = nlm[tt-1,:] # Previous solution
     dndt = gamma0 * sf.dndt_DDRX(nlm_prev, S) # DDRX operator (nlm_len x nlm_len matrix)
     nlm[tt,:] = nlm_prev + dt*np.matmul(dndt, nlm_prev) # Complete Euler step
-    
+    nlm[tt,:] = sf.apply_bounds(nlm[tt,:]) # Apply spectral bounds if needed    
+
 # To plot the ODF at time-step tt, use plot_ODF(nlm[tt,:], lm, ax, geo) (see the corresponding demo)
 # To derive the a2 structure tensor at time-step tt, use sf.a2(nlm[tt,:]) (see the corresponding demo)
 ```
@@ -82,7 +84,7 @@ Lilien et al. (2022) proposed modelling the DDRX decay rate **magnitude** as an 
 ![decayratemag]
 
 where  `D` is the strain-rate tensor and `R` the gas constant.
-By tuning `A` and `Q` against observed (e.g.) EPICA Dome C measured fabrics, it is possible to constrain these parameters using the classical Nye model for a dome:
+By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/ddrx-calibrate-gamma0`), it is possible to constrain these parameters using the classical Nye model for a dome:
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-calibrate-gamma0/calibrate-ddrx-L8-EDC.png|width=700px]]
 
