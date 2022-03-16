@@ -17,9 +17,8 @@ print('a2 is: ', a2)
 ### a4
 # a4 to nlm
 p = np.array([0,0,1]) # unidirectional fabric where all c-axes are aligned with the z-direction
-a2 = np.einsum('i,j', p,p) # a2 if ODF = deltafunc(r-p) 
 a4 = np.einsum('i,j,k,l', p,p,p,p) # a4 if ODF = deltafunc(r-p) 
-nlm[:] = sf.a4_to_nlm(a2, a4) # l=2,4 expansion coefficients for corresponding ODF (a2 and a4 are normalized)
+nlm[:] = sf.a4_to_nlm(a4) # l=2,4 expansion coefficients for corresponding ODF (a4 is normalized)
 # nlm to a4 
 a4 = sf.a4(nlm) 
 print('a4 is: ', a4)
