@@ -1,6 +1,6 @@
-The below demos show how fabric evolution may be modelled for material parcel (polycrystal) in a Lagrangian frame by prescribing the experienced velocity-gradient and stress tensor history.
+The below demos show how fabric evolution may be modelled for material parcel (polycrystal) in a Lagrangian frame by prescribing the parcel velocity-gradient (`ugrad`) and stress-tensor (`S`) history.
 
-For example, in Rathmann and Lilien (2022) we model a shearing ice parcel subject first to lattice rotation, next DDRX:
+For example, in Rathmann and Lilien (2022) we model a shearing ice parcel subject first to lattice rotation, next DDRX (see also `demo/rheology-compare`):
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/rheology-compare/rheology-compare-ss.png|width=600px]]
 
@@ -71,7 +71,21 @@ for tt in np.arange(1,Nt):
 # To derive the a2 structure tensor at time-step tt, use sf.a2(nlm[tt,:]) (see the corresponding demo)
 ```
 
-### Plotting decay rates
-If you are interested in plotting the orientation-dependent decay rates, ![decayrate], see the demo in `demo/ddrx-decayrate`
+### The decay rate
+The normalized DDRX decay rate, ![decayratenorm], is an orientation dependent field that favours grain nucleation (orientation production) in the directions where the resolved basal-plane shear stress is maximal (and decay elsewhere). 
+The below figure (see also `demo/ddrx-decayrate`) shows the normalized decay rate in the case of (a) unconfined vertical pure shear, (b) confined verticl pure shear, and (c) vertical simple shear (for details see Rathmann and Lilien, 2021):
+
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-decayrate/ddrx-decayrate.png|width=600px]]
+
+Lilien et al. (2022) proposed modelling the DDRX decay rate **magnitude** as an Arrhenius activation function w.r.t. temperature `T`:
+
+![decayratemag]
+
+where  `D` is the strain-rate tensor and `R` the gas constant.
+By tuning `A` and `Q` against observed (e.g.) EPICA Dome C measured fabrics, it is possible to constrain these parameters using the classical Nye model for a dome:
+
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-calibrate-gamma0/calibrate-ddrx-L8-EDC.png|width=700px]]
 
 [decayrate]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma
+[decayratenorm]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma/\Gamma_0
+[decayratemag]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma_0=A\sqrt{\frac{1}{2}\bf{D}:\bf{D}}\exp[-Q/(RT)]
