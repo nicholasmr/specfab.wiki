@@ -1,4 +1,4 @@
-Bulk polycrystalline strain-rate enhancement factors ![Eij] for a linear combination of Taylor and Sachs homogenization schemes (Rathmann and Lilien, 2021)&mdash;i.e. assuming a constant strain-rate or stress over the polycrystal, respectively&mdash;can be calculated given `a4` (or `a2`) as shown below.
+Bulk polycrystalline strain-rate enhancement factors ![Eij] for a linear combination of Taylor and Sachs homogenization schemes&mdash;i.e. assuming a constant strain-rate or stress over the polycrystal, respectively&mdash;can be calculated given `a4` (or `a2`) as shown below.
 
 The polycrystal is modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology (Rathmann and Lilien, 2021).
 
