@@ -6,7 +6,10 @@ For example, in Rathmann and Lilien (2022) we model a shearing ice parcel subjec
 
 
 ## Lattice rotation
-Strain-induced rotation of c-axes (Rathmann et al, 2021; Svendsen and Hutter, 1996) can be modelled given a velocity gradient tensor `ugrad` (see also `demo/fabric-evolution`):
+The strain-induced rotation of c-axes (Rathmann et al, 2021; Svendsen and Hutter, 1996) is modelled given a velocity gradient tensor `ugrad`.
+The model is a kinematic model in the sense that c-axes rotate in response to the bulk stretching, `D`, and spin, `W`, thereby allowing the detailed microscopic stress and strain rate fields to be neglected and hence interactions between neighbouring grains to be disregarded.
+By moreover requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), the rotation of
+an arbitrary c-axis can be modelled as (see also `demo/fabric-evolution`):
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
@@ -41,7 +44,8 @@ for tt in np.arange(1,Nt):
 ```
 
 ## Discontinous dynamic recrystallization (DDRX) 
-DDRX can be modelled as a orientation decay process (Rathmann and Lilien, 2021; Placidi and others, 2010) given the local stress tensor `S` and a DDRX decay rate magnitude `gamma0`:
+DDRX is modelled as a orientation decay (production) process (Rathmann and Lilien, 2021; Placidi and others, 2010) given the local stress tensor `S` and a DDRX decay rate magnitude `Gamma0`:
+
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
@@ -100,7 +104,34 @@ dndt += lam*dndt_CDRX(nlm)
 where `lam` is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. (Richards et al., 2021).
 
 ## Regularization
+As ![psi] evolves and becomes anisotropic due to fabric processes, the coefficients ![psilm] associated with high wavenumber modes (large ![l] and ![m], and thus small-scale structure) must increase in magnitude relative to the low wavenumber coefficients (small ![l] and ![m]). 
+If the expansion series is truncated at ![leqL], then ![lgtL] modes cannot evolve, and the truncated solution will reach an unphysical quasi-steady state. To prevent this, regularization must be introduced.
+Specfab uses Laplacian hyper diffusion for regularization
+
+![regnlmeqn]
+
+that can be added to the fabric evolution operator (`dndt`) as follows:
+```python
+dndt += dndt_REG(nlm, D)
+```
+This allows the growth of high wavenumber modes to be disproportionately damped.
+However, `dndt_REG()` is currently only calibrated for `L = 4,6,8,20` &mdash; that is, optimal values of ![nu] and ![k] are available for these truncations only.
+
+As a rule of thumb, regularization affects the highest and next-highest modes ![lreg] and can therefore not be expected to evolve freely. 
+This, in turn, means that e.g. structure tensors (`a2` and `a4`) and directional enhancement factors will be affected unless ![Leight] is chosen. For further details, see `tests/calibrate-regularization`.
 
 [decayrate]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma
 [decayratenorm]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma/\Gamma_0
 [decayratemag]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma_0=A\sqrt{\frac{1}{2}\bf{D}:\bf{D}}\exp[-Q/(RT)]
+[regpsieqn]: http://chart.apis.google.com/chart?cht=tx&chl=\partial_{t}\psi=\nu\nabla^2\psi
+[regnlmeqn]: http://chart.apis.google.com/chart?cht=tx&chl=\partial_{t}\psi_l^m={\nu}[l(l{%2B}1)]^{k}\psi_l^m
+[k]: http://chart.apis.google.com/chart?cht=tx&chl=k
+[psi]: http://chart.apis.google.com/chart?cht=tx&chl=\psi(\theta,\phi)
+[psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
+[leqL]: http://chart.apis.google.com/chart?cht=tx&chl=l=L
+[lgtL]: http://chart.apis.google.com/chart?cht=tx&chl=l{\gt}L
+[lreg]: http://chart.apis.google.com/chart?cht=tx&chl=l{\geq}L-2
+[Leight]: http://chart.apis.google.com/chart?cht=tx&chl=L{\geq}8
+[nu]: http://chart.apis.google.com/chart?cht=tx&chl=\nu
+[l]: http://chart.apis.google.com/chart?cht=tx&chl=l
+[m]: http://chart.apis.google.com/chart?cht=tx&chl=m
