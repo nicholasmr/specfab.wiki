@@ -70,11 +70,11 @@ theta = np.deg2rad(-45)
 phi   = np.deg2rad(45)
 nlm_rot1 = sf.rotate_nlm4(nlm, theta, 0) # first rotate around y axis in x--z plane
 nlm_rot2 = sf.rotate_nlm4(nlm_rot1, 0, phi)   # next rotate around z axis in x--y plane 
-# nlm and nlm_rot* can now be plotted and compared (see ODF plotting demo)
 ```
-![nlmrot] 
+`nlm` and `nlm_rot*` can now [[be plotted|Plot-ODF]]:
+
+[[https://github.com/nicholasmr/specfab/raw/main/tests/wigner-d-rotation-test/wigner-d-rotation-test.png|width=600px]]
 
 [psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
 [psilmreal]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^{-m}=(-1)^m(\psi_l^m)^*
 [Lcap]: http://chart.apis.google.com/chart?cht=tx&chl=L
-[Lcap]: https://github.com/nicholasmr/specfab/raw/main/tests/wigner-d-rotation-test/wigner-d-rotation-test.png
