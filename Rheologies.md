@@ -45,12 +45,13 @@ S = sf.tau_of_eps__orthotropic_Martin(D, A, n, m1,m2,m3, Eij)
 D = sf.eps_of_tau__orthotropic_Pettit(S, A, n, m1,m2,m3, Eij) 
 S = sf.tau_of_eps__orthotropic_Pettit(D, A, n, m1,m2,m3, Eij) 
 ```
-By combining the orthotropic (or tran. iso) rheology with calculated [[directional enhancement factors|Enhancement-factors]] for a unidirectional fabric (perfectly aligned c-axes), observed strain-rate enhancements along an axis of compression can be reproduced (![theta] being the misorientation angle between the preferred c-axis direction and the compressive axis):
+By combining the orthotropic (or tran. iso) rheology with calculated [[directional enhancement factors|Enhancement-factors]] for a unidirectional fabric (perfectly aligned c-axes), observed strain-rate enhancements along an axis of compression (![vee]) can be reproduced (![theta] being the misorientation angle between the preferred c-axis direction and the compressive axis):
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/rheology-compare/rheology-compare-Etheta.png|width=400px]]
 
 [strainrate]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{D}
 [stress]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{S}
 [theta]: http://chart.apis.google.com/chart?cht=tx&chl=\theta
+[vee]: http://chart.apis.google.com/chart?cht=tx&chl=v
 [fwdrheology]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{D}(\bf{S})
 [invrheology]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{S}(\bf{D})
