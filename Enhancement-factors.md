@@ -35,7 +35,7 @@ Eij = sf.Eeiej(nlm, e1,e2,e3, Ecc,Eca,alpha,nprime) # 3x3 matrix
 ```
 If `Ecc`, `Eca`, and `alpha` are allowed to vary, the bulk longitudinal (![Emm]) and shear (![Emt]) enhancement factors take the values (see Rathmann & Lilien (2021) for details; figure from the paper):
 
-[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/enhancement-factor/enhancement-factor-lin-taylor-sachs.png|width=700px]]
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/enhancement-factor/enhancement-factor-lin-taylor-sachs.png|width=800px]]
 
 [Eij]: http://chart.apis.google.com/chart?cht=tx&chl=E_{ij}
 [Emm]: http://chart.apis.google.com/chart?cht=tx&chl=E_{mm}
