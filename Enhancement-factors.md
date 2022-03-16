@@ -1,6 +1,6 @@
 Bulk polycrystalline strain-rate enhancement factors ![Eij] for a linear combination of Taylor and Sachs homogenization schemes (Rathmann and Lilien, 2021)&mdash;i.e. assuming a constant strain-rate or stress over the polycrystal, respectively&mdash;can be calculated given `a4` (or `a2`).
 
-The polycrystal is modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology.
+The polycrystal is modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology (Rathmann and Lilien, 2021).
 
 The enhancement factors can be calculated as follows:
 ```python
@@ -16,8 +16,8 @@ a2 = np.einsum('i,j', p,p) # Outer product
 a4 = np.einsum('i,j,k,l', p,p,p,p) # Outer product
 # ...and the expansion coefficients are given by
 nlm = np.zeros((nlm_len), dtype=np.complex64) # Array of expansion coefficients
-#nlm[:6] = sf.a2_to_nlm(a2) # Using a2 only gives different behaviour
-nlm[:15] = sf.a4_to_nlm(a2, a4)
+#nlm[:6] = sf.a2_to_nlm(a2) # Using only a2 (i.e. neglecting coefficients with l>0) can give a rather different behaviour.
+nlm[:15] = sf.a4_to_nlm(a4)
 
 ### Coordinate basis vectors for enhancement-factor matrix
 (e1,e2,e3, eigvals) = sf.frame(nlm, 'e') # a2 eigen basis
