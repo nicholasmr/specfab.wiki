@@ -33,7 +33,7 @@ alpha  = 0.0125 # Taylor--Sachs weight
 Eij = sf.Eeiej(nlm, e1,e2,e3, Ecc,Eca,alpha,nprime) # 3x3 matrix
 # Eij[0,0] is the longitudinal enhancement along e1, Eij[0,1] is the e1--e2 shear enhancement, and so on.
 ```
-If `Ecc`, `Eca`, and `alpha` are allowed to vary, the bulk longitudinal (![Emm]) and shear (![Emt]) enhancement factors take the values (see Rathmann & Lilien (2021) for details, or `demo/enhancement-factor`):
+If `Ecc`, `Eca`, and `alpha` are allowed to vary, the bulk longitudinal (![Emm]) and shear (![Emt]) enhancement factors take the values (see `demo/enhancement-factor` or Rathmann & Lilien (2021) for details):
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/enhancement-factor/enhancement-factor-lin-taylor-sachs.png|width=800px]]
 
