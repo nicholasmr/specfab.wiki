@@ -25,7 +25,7 @@ print('a4 is: ', a4)
 ```
 
 **Notice:**
-If you wish to determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure (i.e. ![psilm] for `l<=4`), which includes the information contained in `a2`.
+If you wish to determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure (i.e. expansion coefficients ![psilm] for `l<=4`), which includes the information contained in `a2`.
 
 ## Reduced form
 Not all expansion coefficients are independent if the ODF is real, in which case ![psilmreal].
