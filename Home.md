@@ -1,14 +1,14 @@
 # Python demos
 
-## List of demos
-
-The below demos require `specfabpy` and the latest version of `numpy` (see main [README page](https://github.com/nicholasmr/specfab#installation)).
+The Python demos require `specfabpy` and the latest version of `numpy` (see main [README page](https://github.com/nicholasmr/specfab#installation)).
 * [[ODF representation: structure tensors and expansion coefficients|Spectral-basis]]
 * [[Plotting ODFs|Plot-ODF]]
 * [[Fabric evolution processes|Fabric-evolution]]
 * [[Bulk strain-rate enhancement factors|Enhancement-factors]]
 * [[Bulk elasticity|Elasticity]]
 * [[Rheologies|Rheologies]]
+
+If in doubt or something is unclear, please don't hesitate to reach out.
 
 ## Initialization
 
