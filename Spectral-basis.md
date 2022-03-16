@@ -52,6 +52,29 @@ nlm[:] = sf.rnlm_to_nlm(rnlm, nlm_len)
 print('recovered:', nlm)
 ```
 
+## ODF rotation
+Rotating an ODF, given in terms of `nlm`, by `theta` about the y-axis (in the x-z plane) followed by `phi` about the z-axis (in the x-y plane) can accomplished by
+```python
+import numpy as np
+from specfabpy import specfabpy as sf
+lm, nlm_len = sf.init(4) 
+
+# Construct an arbitrary fabric to rotate
+a2 = np.diag([0.0,0.0,1.0]) # any second-order structure tensor (not necessarily diagonal)
+nlm = np.zeros((nlm_len), dtype=np.complex64) # array of expansion coefficients
+nlm[0:6] = sf.a2_to_nlm(a2) # l=2 expansion coefficients for corresponding ODF (a2 is normalized)
+
+# Rotate ODF
+# Assumes L=<4, larger L not yet implemented.
+theta = np.deg2rad(-45) 
+phi   = np.deg2rad(45)
+nlm_rot1 = sf.rotate_nlm4(nlm[0,:], theta, 0) # first rotate around y axis in x--z plane
+nlm_rot2 = sf.rotate_nlm4(nlm[1,:], 0, phi)   # next rotate around z axis in x--y plane 
+# nlm and nlm_rot* can now be plotted and compared (see ODF plotting demo)
+```
+![nlmrot] 
+
 [psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
 [psilmreal]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^{-m}=(-1)^m(\psi_l^m)^*
 [Lcap]: http://chart.apis.google.com/chart?cht=tx&chl=L
+[Lcap]: https://github.com/nicholasmr/specfab/raw/main/tests/wigner-d-rotation-test/wigner-d-rotation-test.png
