@@ -1,4 +1,5 @@
 If polycrystals are modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology, then bulk, directional strain-rate enhancement factors can be calculated given `a2` and `a4` (Rathmann and Lilien, 2021).
+
 The model assumes a linear combination of Taylor homogenization (constant strain rate over the polycrystal scale) and Sachs homogenization (constant stress over the polycrystal scale) schemes, such that the enhancement factors are given by:
 
 <img src="https://render.githubusercontent.com/render/math?math=\Large E_{ij}\equiv\frac{(\bf{D})_{ij}}{(\bf{D}_{\mathrm{iso}})_{ij}}=\frac{\bf{D} : \bf{e}_i\otimes\bf{e}_j}{\bf{D}_{\mathrm{iso}}:\bf{e}_i\otimes\bf{e}_j}=(1-\alpha)E_{ij}^{\mathrm{Sachs}}%2B{\alpha}E_{ij}^{\mathrm{Taylor}}">
