@@ -1,19 +1,14 @@
-Different anisotropic power-law rheologies are supported in both forward ![fwdrheology] and inverse ![invrheology] form, where ![strainrate] and ![stress] are the 3x3 strain-rate and stress tensors, respectively.
-These can be accessed as follows:
+Different anisotropic power-law rheologies are supported in both forward ![fwdrheology] form and inverse ![invrheology] form, where ![strainrate] and ![stress] are the 3x3 strain-rate and stress tensors, respectively.
+
+## Transversely isotropic power-law rheology
+
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso_rheology.png|width=300px]]
+
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
 lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case, though spectral-space formulation is not used at all here
 
-#---------------------
-# Isotropic rheology (e.g. Glen's flow law in glaciology)
-#---------------------
-# A: flow rate factor
-# n: powerlaw exponent
-D = sf.eps_of_tau__isotropic(S, A, n) 
-S = sf.tau_of_eps__isotropic(D, A, n) 
-
-#---------------------
 # Transversely isotropic rheology
 #---------------------
 # A:   flow rate factor
@@ -24,8 +19,16 @@ S = sf.tau_of_eps__isotropic(D, A, n)
 # ... where Emm and Emt can be calculated using sf.Eeiej() (see corresponding demo)
 D = sf.eps_of_tau__tranisotropic(S, A, n, m, Emm, Emt) 
 S = sf.tau_of_eps__tranisotropic(D, A, n, m, Emm, Emt) 
+```
+## Orthotropic power-law rheology
 
-#---------------------
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/orthotropic_rheology.png|width=400px]]
+
+```python
+import numpy as np
+from specfabpy import specfabpy as sf
+lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case, though spectral-space formulation is not used at all here
+
 # Orthotropic rheology
 #---------------------
 # A:        flow rate factor
@@ -45,10 +48,14 @@ S = sf.tau_of_eps__orthotropic_Martin(D, A, n, m1,m2,m3, Eij)
 D = sf.eps_of_tau__orthotropic_Pettit(S, A, n, m1,m2,m3, Eij) 
 S = sf.tau_of_eps__orthotropic_Pettit(D, A, n, m1,m2,m3, Eij) 
 ```
-### Validation
-By combining the orthotropic (or tran. iso) rheology with calculated [[directional enhancement factors|Enhancement-factors]] for a unidirectional fabric (perfectly aligned c-axes), observed strain-rate enhancements along an axis of compression (![vee]) can be reproduced (![theta] being the misorientation angle between the preferred c-axis direction and the compressive axis):
+
+
+## Validation for glacier ice
+By combining the orthotropic rheology with calculated [[directional enhancement factors|Enhancement-factors]] for a unidirectional fabric (perfectly aligned c-axes), observed strain-rate enhancements along the axis of compression (![vee]) on glacier ice-core samples can be reproduced (Rathmann and Lilien, 2022):
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/rheology-compare/rheology-compare-Etheta.png|width=400px]]
+
+where ![theta] is the misorientation angle between the preferred c-axis direction and the compressive axis.
 
 [strainrate]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{D}
 [stress]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{S}
