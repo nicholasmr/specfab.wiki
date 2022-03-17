@@ -1,6 +1,4 @@
-Bulk polycrystalline strain-rate enhancement factors ![Eij] for a linear combination of Taylor and Sachs homogenization schemes&mdash;i.e. assuming a constant strain-rate or stress over the polycrystal, respectively&mdash;can be calculated given `a4` (or `a2`) as shown below.
-
-The polycrystal is modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology (Rathmann and Lilien, 2021).
+If polycrystals are modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology (Rathmann and Lilien, 2021), then bulk strain-rate enhancement factors ![Eij] for a linear combination of Taylor (constant strain-rate over the polycrystal scale) and Sachs (constant stress over the polycrystal scale) homogenization schemes can be calculated given `a2` and `a4` as shown below. 
 
 ```python
 import numpy as np
@@ -33,6 +31,9 @@ alpha  = 0.0125 # Taylor--Sachs weight
 Eij = sf.Eeiej(nlm, e1,e2,e3, Ecc,Eca,alpha,nprime) # 3x3 matrix
 # Eij[0,0] is the longitudinal enhancement along e1, Eij[0,1] is the e1--e2 shear enhancement, and so on.
 ```
+
+### Monocrystal parameters
+
 If `Ecc`, `Eca`, and `alpha` are instead allowed to vary, the bulk longitudinal (![Emm]) and shear (![Emt]) enhancement factors take the values (see `demo/enhancement-factor` or Rathmann & Lilien (2021) for details):
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/enhancement-factor/enhancement-factor-lin-taylor-sachs.png|width=800px]]
