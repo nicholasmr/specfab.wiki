@@ -1,8 +1,8 @@
 If polycrystals are modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology, then bulk, directional strain-rate enhancement factors can be calculated given `a2` and `a4` (Rathmann and Lilien, 2021).
 
-The model assumes a linear combination of Taylor homogenization (constant strain rate over the polycrystal scale) and Sachs homogenization (constant stress over the polycrystal scale) schemes, such that the enhancement factors are given by:
+The model assumes a linear combination of Taylor homogenization (constant strain rate over the polycrystal scale; ![taylor]) and Sachs homogenization (constant stress over the polycrystal scale; ![sachs]) schemes, such that the enhancement factors are given by:
 
-<img src="https://render.githubusercontent.com/render/math?math=\Large E_{ij}\equiv\frac{(\bf{D})_{ij}}{(\bf{D}_{\mathrm{iso}})_{ij}}=\frac{\bf{D} : \bf{e}_i\otimes\bf{e}_j}{\bf{D}_{\mathrm{iso}}:\bf{e}_i\otimes\bf{e}_j}=(1-\alpha)E_{ij}^{\mathrm{Sachs}}%2B{\alpha}E_{ij}^{\mathrm{Taylor}}">
+><img src="https://render.githubusercontent.com/render/math?math=\Large E_{ij}\equiv\frac{(\bf{D})_{ij}}{(\bf{D}_{\mathrm{iso}})_{ij}}=\frac{\bf{D} : \bf{e}_i\otimes\bf{e}_j}{\bf{D}_{\mathrm{iso}}:\bf{e}_i\otimes\bf{e}_j}=(1-\alpha)E_{ij}^{\mathrm{Sachs}}%2B{\alpha}E_{ij}^{\mathrm{Taylor}}">
 
 Here, `D` is the bulk strain-rate tensor, `ei` are the three (`i=1,2,3`) coordinate basis vectors of interest (e.g. the `a2` eigenvectors), and `alpha` is the Sachs&mdash;Taylor weight.
 In this way, `Eij` for `i,j=0,0` is the longitudinal enhancement along `e1`, `Eij` for `i,j=0,1` is the `e1`&mdash;`e2` shear enhancement, and so on.
@@ -49,3 +49,5 @@ If `Ecc`, `Eca`, and `alpha` are instead allowed to vary, the bulk longitudinal 
 [Eij]: http://chart.apis.google.com/chart?cht=tx&chl=E_{ij}
 [Emm]: http://chart.apis.google.com/chart?cht=tx&chl=E_{mm}
 [Emt]: http://chart.apis.google.com/chart?cht=tx&chl=E_{mt}
+[sachs]: http://chart.apis.google.com/chart?cht=tx&chl=\langle\bf{S}\rangle=\bf{S}
+[taylor]: http://chart.apis.google.com/chart?cht=tx&chl=\langle\bf{D}\rangle=\bf{D}
