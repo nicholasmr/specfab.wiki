@@ -1,5 +1,12 @@
-If polycrystals are modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology (Rathmann and Lilien, 2021), then bulk strain-rate enhancement factors ![Eij] for a linear combination of Taylor (constant strain-rate over the polycrystal scale) and Sachs (constant stress over the polycrystal scale) homogenization schemes can be calculated given `a2` and `a4` as shown below. 
+If polycrystals are modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology, then bulk, directional strain-rate enhancement factors can be calculated given `a2` and `a4` (Rathmann and Lilien, 2021).
+The model assumes a linear combination of Taylor homogenization (constant strain rate over the polycrystal scale) and Sachs homogenization (constant stress over the polycrystal scale) schemes, such that the enhancement factors are given by:
 
+<img src="https://render.githubusercontent.com/render/math?math=\Large E_{ij}\equiv\frac{(\bf{D})_{ij}}{(\bf{D}_{\mathrm{iso}})_{ij}}=\frac{\bf{D} : \bf{e}_i\otimes\bf{e}_j}{\bf{D}_{\mathrm{iso}}:\bf{e}_i\otimes\bf{e}_j}=(1-\alpha)E_{ij}^{\mathrm{Sachs}}%2B{\alpha}E_{ij}^{\mathrm{Taylor}}">
+
+Here, `D` is the bulk strain-rate tensor, `ei` are the three (`i=1,2,3`) coordinate basis vectors of interest (e.g. the `a2` eigenvectors), and `alpha` is the Sachs&mdash;Taylor weight.
+In this way, `Eij` for `i,j=0,0` is the longitudinal enhancement along `e1`, `Eij` for `i,j=0,1` is the `e1`&mdash;`e2` shear enhancement, and so on.
+
+The below example shows how `Eij` may be calculated given `a2`, `a4`, or `nlm`, and further details can be found in Rathmann and Lilien (2021).
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
@@ -34,9 +41,9 @@ Eij = sf.Eeiej(nlm, e1,e2,e3, Ecc,Eca,alpha,nprime) # 3x3 matrix
 
 ### Monocrystal parameters
 
-If `Ecc`, `Eca`, and `alpha` are instead allowed to vary, the bulk longitudinal (![Emm]) and shear (![Emt]) enhancement factors take the values (see `demo/enhancement-factor` or Rathmann & Lilien (2021) for details):
+If `Ecc`, `Eca`, and `alpha` are instead allowed to vary, the bulk longitudinal (![Emm]) and shear (![Emt]) enhancement factors for a unidirectional fabric (c-axes perfectly aligned with the `m` direction, and `t` being the orthogonal to `m`) take the values (see `demo/enhancement-factor` or Rathmann & Lilien (2021) for details):
 
-[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/enhancement-factor/enhancement-factor-lin-taylor-sachs.png|width=800px]]
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/enhancement-factor/enhancement-factor-lin-taylor-sachs.png|width=900px]]
 
 [Eij]: http://chart.apis.google.com/chart?cht=tx&chl=E_{ij}
 [Emm]: http://chart.apis.google.com/chart?cht=tx&chl=E_{mm}
