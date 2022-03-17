@@ -87,7 +87,7 @@ The below figure (see also `demo/ddrx-decayrate`) shows the normalized decay rat
 ### Decay rate magnitude
 Lilien et al. (2022) proposed modelling the DDRX decay rate magnitude, ![decayratemag], as an Arrhenius activation function w.r.t. temperature `T`:
 
-![decayratemageqn]
+><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \Gamma_0=A\sqrt{\frac{\bf{D}:\bf{D}}{2}}\,\exp[-Q/(RT)]">
 
 where `D` is the strain-rate tensor and `R` the gas constant. Specfab provides this function through `Gamma0 = sf.Gamma0(D, T, A, Q)`.
 
@@ -110,7 +110,7 @@ As ![psi] becomes anisotropic due to the above crystal fabric processes, the coe
 If the expansion series is truncated at ![leqL], then ![lgtL] modes cannot evolve, and the truncated solution will reach an unphysical quasi-steady state. To prevent this, regularization must be introduced.
 Specfab uses Laplacian hyper diffusion for regularization
 
-![regnlmeqn]
+><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \partial_{t}\psi_l^m={\nu}[l(l{%2B}1)]^{k}\psi_l^m">
 
 that can be added to the fabric evolution operator (`dndt`) as follows:
 ```python
@@ -125,9 +125,6 @@ This, in turn, means that e.g. structure tensors (`a2` and `a4`) and directional
 [decayrate]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma
 [decayratenorm]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma/\Gamma_0
 [decayratemag]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma_0
-[decayratemageqn]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma_0=A\sqrt{\frac{1}{2}\bf{D}:\bf{D}}\exp[-Q/(RT)]
-[regpsieqn]: http://chart.apis.google.com/chart?cht=tx&chl=\partial_{t}\psi=\nu\nabla^2\psi
-[regnlmeqn]: http://chart.apis.google.com/chart?cht=tx&chl=\partial_{t}\psi_l^m={\nu}[l(l{%2B}1)]^{k}\psi_l^m
 [k]: http://chart.apis.google.com/chart?cht=tx&chl=k
 [psi]: http://chart.apis.google.com/chart?cht=tx&chl=\psi(\theta,\phi)
 [psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
