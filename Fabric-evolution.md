@@ -21,7 +21,9 @@ The corresponding effect on the continuous c-axis distribution is modelled as a 
 which can be written as a matrix problem involving the vector of expansion coefficients, ![psilm] (Rathmann et al., 2021).
 
 ### c-axis velocity field 
-...examples to be filled out...
+The below figure shows examples of the (normalized) c-axis velocity field in the case of (a) unconfined vertical pure shear, (b) confined vertical pure shear, and (c) vertical simple shear:
+
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/latrot-caxis-velocity/latrot-caxis-velocity.png|width=600px]]
 
 ### Code example
 ```python
@@ -68,9 +70,9 @@ The average formability depends on the instantaneous fabric state (specifically,
 
 ### Normalized decay rate
 The normalized DDRX decay rate 
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \Gamma/\Gamma_0 = D-\langle D\rangle)">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\Gamma}{\Gamma_0} = D-\langle D\rangle">
 is an orientation dependent field that favours grain nucleation (orientation production) in the directions where the resolved basal-plane shear stress is maximal (and orientation decay elsewhere). 
-The below figure (see also `demo/ddrx-decayrate`) shows the normalized decay rate in the case of (a) unconfined vertical pure shear, (b) confined verticl pure shear, and (c) vertical simple shear (for details see Rathmann and Lilien, 2021):
+The below figure (see also `demo/ddrx-decayrate`) shows the normalized decay rate in the case of (a) unconfined vertical pure shear, (b) confined vertical pure shear, and (c) vertical simple shear (for details see Rathmann and Lilien, 2021):
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-decayrate/ddrx-decayrate.png|width=600px]]
 
@@ -106,6 +108,7 @@ for tt in np.arange(1,Nt):
 # To derive the a2 structure tensor at time-step tt, use sf.a2(nlm[tt,:]) (see the corresponding demo)
 ```
 
+<!--
 ### Decay rate magnitude
 Lilien et al. (2022) proposed modelling the DDRX decay rate magnitude, ![decayratemag], as an Arrhenius activation function w.r.t. temperature `T`:
 
@@ -116,6 +119,7 @@ where `D` is the strain-rate tensor and `R` the gas constant. Specfab provides t
 By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/ddrx-calibrate-gamma0`), it is possible to constrain these parameters using the classical Nye (zero-order) model for a dome:
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-calibrate-gamma0/calibrate-ddrx-L8-EDC.png|width=700px]]
+-->
 
 ## Continous dynamic recrystallization (CDRX) 
 
