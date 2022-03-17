@@ -1,16 +1,29 @@
 ## Introduction
 
-The below demos show how fabric evolution may be modelled for material parcel (polycrystal) in a Lagrangian frame by prescribing the parcel velocity-gradient (`ugrad`) and stress-tensor (`S`) history.
+The below demos show how fabric evolution may be modelled for a material parcel (polycrystal) in a Lagrangian frame.
+Given a spectral expansion of the c-axis distribution, fabric evolution processes can be written as matrix problems involving the (unknown) vector of expansion coefficients (`nlm` in specfab):
+> <img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle\psi_l^m = \left(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right)">
+such that 
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \partial_{t} (\psi_l^m)_i = M_{ij}(\psi_l^m)_j">
+where the matrix (operator) `M` represents the effect of a given fabric process, which may depend on stress, strain-rate, temperature, etc.
 
-For example, in Rathmann and Lilien (2022) we model a shearing ice parcel subject first to lattice rotation, next DDRX (see also `demo/rheology-compare`):
-
-[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/rheology-compare/rheology-compare-ss.png|width=600px]]
+To get the total effect of multiple processes acting simultaneously, simply add the fabric matrices (operators), e.g.:
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle M_{ij} = M_{ij}^{\mathrm{Lat. rot.}} %2B M_{ij}^{\mathrm{DDRX}} %2B \cdots">
 
 
 ## Lattice rotation
-The strain-induced rotation of c-axes (Rathmann et al, 2021; Svendsen and Hutter, 1996) is modelled given a velocity gradient tensor `ugrad`.
+The strain-induced rotation of c-axes is modelled given the (local) velocity gradient tensor `ugrad` (Svendsen and Hutter, 1996).
 The model is a kinematic model in the sense that c-axes rotate in response to the bulk stretching, `D`, and spin, `W`, thereby allowing the detailed microscopic stress and strain rate fields to be neglected and hence interactions between neighbouring grains to be disregarded.
-By moreover requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), the rotation of c-axes can be modelled as (see also `demo/fabric-evolution`):
+By moreover requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), the rotation of a single c-axis (c-axis velocity field on the unit sphere) can be modelled as 
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{\dot{c}} = (\bf{W}-\bf{D}\cdot\bf{c}\otimes\bf{c} %2B \bf{c}\otimes\bf{c}\cdot\bf{D}) \cdot \bf{c}">
+The corresponding effect on the continuous c-axis distribution is modelled as a conservative advection process on the surface of the unit sphere:
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \partial_t \psi = -\nabla_{S^2}\cdot(\psi\bf{\dot{c}})">
+which can be written as a matrix problem involving the vector of expansion coefficients, ![psilm] (Rathmann et al., 2021).
+
+### c-axis velocity field 
+...examples to be filled out...
+
+### Code example
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
@@ -43,6 +56,8 @@ for tt in np.arange(1,Nt):
 # To plot the ODF at time-step tt, use plot_ODF(nlm[tt,:], lm, ax, geo) (see the corresponding demo)
 # To derive the a2 structure tensor at time-step tt, use sf.a2(nlm[tt,:]) (see the corresponding demo)
 ```
+
+See also `demo/fabric-evolution`.
 
 ## Discontinous dynamic recrystallization (DDRX) 
 DDRX is modelled as a orientation decay (production) process (Rathmann and Lilien, 2021; Placidi and others, 2010) given the local stress tensor `S` and a DDRX decay rate magnitude `Gamma0`:
