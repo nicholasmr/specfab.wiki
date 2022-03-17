@@ -25,22 +25,22 @@ where the returned values are
 ## Notation
 * The grain number distribution is in orientation space is 
 
-   <img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi)">
+   ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi)">
 
 * The grain orientation distribution function (ODF) is the normalized number distribution 
 
-   <img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \frac{\psi(\theta,\phi)}{N} \quad\text{where}\quad N=\int_{S^2}{\psi}d\Omega=\sqrt{4\pi}\psi_0^0">
+   ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \frac{\psi(\theta,\phi)}{N} \quad\text{where}\quad N=\int_{S^2}{\psi}d\Omega=\sqrt{4\pi}\psi_0^0">
 
-* The array of complex expansion coefficients is 
+* The array of complex expansion coefficients is `nlm` =
 
-   `nlm` = <img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle [\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}]">
+   ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \psi_l^m = \left(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right)">
 
 * The second-order structure tensor (3x3 matrix) is `a2` = 
 
-   <img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(2)}=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i">
+   ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(2)}=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i">
 
 * The fourth-order structure tensor (3x3x3x3 tensor) is `a4` =
 
-   <img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(4)}=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i">
+   ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(4)}=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i">
 
 [psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
