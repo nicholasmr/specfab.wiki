@@ -1,3 +1,5 @@
+## Introduction
+
 The below demos show how fabric evolution may be modelled for material parcel (polycrystal) in a Lagrangian frame by prescribing the parcel velocity-gradient (`ugrad`) and stress-tensor (`S`) history.
 
 For example, in Rathmann and Lilien (2022) we model a shearing ice parcel subject first to lattice rotation, next DDRX (see also `demo/rheology-compare`):
@@ -76,19 +78,20 @@ for tt in np.arange(1,Nt):
 # To derive the a2 structure tensor at time-step tt, use sf.a2(nlm[tt,:]) (see the corresponding demo)
 ```
 
-### The decay rate
-The normalized DDRX decay rate, ![decayratenorm], is an orientation dependent field that favours grain nucleation (orientation production) in the directions where the resolved basal-plane shear stress is maximal (and decay elsewhere). 
+### Normalize decay rate
+The normalized DDRX decay rate, ![decayratenorm], is an orientation dependent field that favours grain nucleation (orientation production) in the directions where the resolved basal-plane shear stress is maximal (and orientation decay elsewhere). 
 The below figure (see also `demo/ddrx-decayrate`) shows the normalized decay rate in the case of (a) unconfined vertical pure shear, (b) confined verticl pure shear, and (c) vertical simple shear (for details see Rathmann and Lilien, 2021):
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-decayrate/ddrx-decayrate.png|width=600px]]
 
-Lilien et al. (2022) proposed modelling the DDRX decay rate **magnitude** as an Arrhenius activation function w.r.t. temperature `T`:
+### Decay rate magnitude
+Lilien et al. (2022) proposed modelling the DDRX decay rate magnitude, ![decayratemag], as an Arrhenius activation function w.r.t. temperature `T`:
 
-![decayratemag]
+![decayratemageqn]
 
-where `D` is the strain-rate tensor and `R` the gas constant. Specfabpy provides this function through `Gamma0 = sf.Gamma0(D, T, A, Q)`.
+where `D` is the strain-rate tensor and `R` the gas constant. Specfab provides this function through `Gamma0 = sf.Gamma0(D, T, A, Q)`.
 
-By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/ddrx-calibrate-gamma0`), it is possible to constrain these parameters using the classical Nye model for a dome:
+By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/ddrx-calibrate-gamma0`), it is possible to constrain these parameters using the classical Nye (zero-order) model for a dome:
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-calibrate-gamma0/calibrate-ddrx-L8-EDC.png|width=700px]]
 
@@ -103,7 +106,7 @@ dndt += lam*dndt_CDRX(nlm)
 where `lam` is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. (Richards et al., 2021).
 
 ## Regularization
-As ![psi] evolves and becomes anisotropic due to fabric processes, the coefficients ![psilm] associated with high wavenumber modes (large ![l] and ![m], and thus small-scale structure) must increase in magnitude relative to the low wavenumber coefficients (small ![l] and ![m]). 
+As ![psi] becomes anisotropic due to the above crystal fabric processes, the coefficients ![psilm] associated with high wavenumber modes (large ![l] and ![m], and thus small-scale structure) must increase in magnitude relative to the low wavenumber coefficients (small ![l] and ![m]). 
 If the expansion series is truncated at ![leqL], then ![lgtL] modes cannot evolve, and the truncated solution will reach an unphysical quasi-steady state. To prevent this, regularization must be introduced.
 Specfab uses Laplacian hyper diffusion for regularization
 
@@ -121,7 +124,8 @@ This, in turn, means that e.g. structure tensors (`a2` and `a4`) and directional
 
 [decayrate]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma
 [decayratenorm]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma/\Gamma_0
-[decayratemag]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma_0=A\sqrt{\frac{1}{2}\bf{D}:\bf{D}}\exp[-Q/(RT)]
+[decayratemag]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma_0
+[decayratemageqn]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma_0=A\sqrt{\frac{1}{2}\bf{D}:\bf{D}}\exp[-Q/(RT)]
 [regpsieqn]: http://chart.apis.google.com/chart?cht=tx&chl=\partial_{t}\psi=\nu\nabla^2\psi
 [regnlmeqn]: http://chart.apis.google.com/chart?cht=tx&chl=\partial_{t}\psi_l^m={\nu}[l(l{%2B}1)]^{k}\psi_l^m
 [k]: http://chart.apis.google.com/chart?cht=tx&chl=k
