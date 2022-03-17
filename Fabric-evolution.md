@@ -8,8 +8,7 @@ For example, in Rathmann and Lilien (2022) we model a shearing ice parcel subjec
 ## Lattice rotation
 The strain-induced rotation of c-axes (Rathmann et al, 2021; Svendsen and Hutter, 1996) is modelled given a velocity gradient tensor `ugrad`.
 The model is a kinematic model in the sense that c-axes rotate in response to the bulk stretching, `D`, and spin, `W`, thereby allowing the detailed microscopic stress and strain rate fields to be neglected and hence interactions between neighbouring grains to be disregarded.
-By moreover requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), the rotation of
-an arbitrary c-axis can be modelled as (see also `demo/fabric-evolution`):
+By moreover requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), the rotation of c-axes can be modelled as (see also `demo/fabric-evolution`):
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
