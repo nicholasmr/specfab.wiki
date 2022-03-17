@@ -47,10 +47,10 @@ nlm[0,0] = 1/np.sqrt(4*np.pi) # Normalized ODF at t=0
 ### Euler integration of lattice rotation + regularization
 for tt in np.arange(1,Nt):
     nlm_prev    = nlm[tt-1,:] # Previous solution
-    dndt_LATROT = sf.dndt_LATROT(nlm_prev, D,W) # Lattice rotation operator (nlm_len x nlm_len matrix)
-    dndt_REG    = sf.dndt_REG(nlm_prev, D)      # Regularization operator (nlm_len x nlm_len matrix)
-    dndt        = dndt_LATROT + dndt_REG
-    nlm[tt,:] = nlm_prev + dt*np.matmul(dndt, nlm_prev) # Complete Euler step
+    M_LATROT = sf.dndt_LATROT(nlm_prev, D,W) # Lattice rotation operator (nlm_len x nlm_len matrix)
+    M_REG    = sf.dndt_REG(nlm_prev, D)      # Regularization operator (nlm_len x nlm_len matrix)
+    M        = M_LATROT + M_REG
+    nlm[tt,:] = nlm_prev + dt*np.matmul(M, nlm_prev) # Complete Euler step
     nlm[tt,:] = sf.apply_bounds(nlm[tt,:]) # Apply spectral bounds if needed
 
 # To plot the ODF at time-step tt, use plot_ODF(nlm[tt,:], lm, ax, geo) (see the corresponding demo)
@@ -60,8 +60,21 @@ for tt in np.arange(1,Nt):
 See also `demo/fabric-evolution`.
 
 ## Discontinous dynamic recrystallization (DDRX) 
-DDRX is modelled as a orientation decay (production) process (Rathmann and Lilien, 2021; Placidi and others, 2010) given the local stress tensor `S` and a DDRX decay rate magnitude `Gamma0`:
+DDRX is modelled as a orientation decay/production process (Placidi and others, 2010) on the unit sphere:
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \partial_t \psi = \Gamma\psi = \Gamma_0(D-\langle D\rangle)\psi,">
+where ![decayratemag] is the decay-rate magnitude (`Gamma0` in specfab), and `D` is the "deformability" (not strain-rate) which depends on the local stress tensor `S`:
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle D = \frac{(\bf{S}\cdot\bf{S}):\bf{c}^2 - \bf{S}:\bf{c}^4:\bf{S}}{\bf{S}:\bf{S}}.">
+The average formability depends on the instantaneous fabric state (specifically, `a2` and `a4`), making the corresponding matrix problem nonlinear by conserving the total number of c-axes (grains), the latter arguably a crude approximation (see Rathmann and Lilien (2021) for further details).
 
+### Normalized decay rate
+The normalized DDRX decay rate 
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \Gamma/\Gamma_0 = D-\langle D\rangle)">
+is an orientation dependent field that favours grain nucleation (orientation production) in the directions where the resolved basal-plane shear stress is maximal (and orientation decay elsewhere). 
+The below figure (see also `demo/ddrx-decayrate`) shows the normalized decay rate in the case of (a) unconfined vertical pure shear, (b) confined verticl pure shear, and (c) vertical simple shear (for details see Rathmann and Lilien, 2021):
+
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-decayrate/ddrx-decayrate.png|width=600px]]
+
+### Code example
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
@@ -85,19 +98,13 @@ nlm[0,0] = 1/np.sqrt(4*np.pi) # Normalized ODF at t=0
 ### Euler integration of DDRX
 for tt in np.arange(1,Nt):
     nlm_prev = nlm[tt-1,:] # Previous solution
-    dndt = Gamma0 * sf.dndt_DDRX(nlm_prev, S) # DDRX operator (nlm_len x nlm_len matrix)
-    nlm[tt,:] = nlm_prev + dt*np.matmul(dndt, nlm_prev) # Complete Euler step
+    M = Gamma0 * sf.dndt_DDRX(nlm_prev, S) # DDRX operator (nlm_len x nlm_len matrix)
+    nlm[tt,:] = nlm_prev + dt*np.matmul(M, nlm_prev) # Complete Euler step
     nlm[tt,:] = sf.apply_bounds(nlm[tt,:]) # Apply spectral bounds if needed    
 
 # To plot the ODF at time-step tt, use plot_ODF(nlm[tt,:], lm, ax, geo) (see the corresponding demo)
 # To derive the a2 structure tensor at time-step tt, use sf.a2(nlm[tt,:]) (see the corresponding demo)
 ```
-
-### Normalize decay rate
-The normalized DDRX decay rate, ![decayratenorm], is an orientation dependent field that favours grain nucleation (orientation production) in the directions where the resolved basal-plane shear stress is maximal (and orientation decay elsewhere). 
-The below figure (see also `demo/ddrx-decayrate`) shows the normalized decay rate in the case of (a) unconfined vertical pure shear, (b) confined verticl pure shear, and (c) vertical simple shear (for details see Rathmann and Lilien, 2021):
-
-[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-decayrate/ddrx-decayrate.png|width=600px]]
 
 ### Decay rate magnitude
 Lilien et al. (2022) proposed modelling the DDRX decay rate magnitude, ![decayratemag], as an Arrhenius activation function w.r.t. temperature `T`:
@@ -114,9 +121,9 @@ By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/
 
 Polygonization (rotation recrystallization, CDRX) accounts for the division of grains along internal sub-grain boundaries when exposed to bending stresses. In effect, CDRX reduces the average grain size upon grain division but does not necessarily change the orientation fabric much (Alley, 1992). The model follows Gödert (2003) by approximating the effect of CDRX on the orientation of grains as a Laplacian diffusive process (although such model will conserve the total number of c-axes/grains)
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \partial_{t}\psi = \Lambda\nabla^2\psi \quad\Longleftrightarrow\quad\partial_{t}\psi_l^m={\Lambda}l(l{%2B}1)\psi_l^m.">
-To model CDRX, add to the fabric operator `dndt` (in the above examples) the CDRX contribution:
+To model CDRX, add to the fabric operator `M` (in the above examples) the CDRX contribution:
 ```python
-dndt += Lam*dndt_CDRX(nlm)
+M += Lam*dndt_CDRX(nlm)
 ```
 where `Lam` is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. (Richards et al., 2021).
 
@@ -127,9 +134,9 @@ Specfab uses Laplacian hyper diffusion for regularization
 
 ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \partial_{t}\psi_l^m={\nu}[l(l{%2B}1)]^{k}\psi_l^m">
 
-that can be added to the fabric evolution operator (`dndt`) as follows:
+that can be added to the fabric evolution operator (`M`) as follows:
 ```python
-dndt += dndt_REG(nlm, D)
+M += dndt_REG(nlm, D)
 ```
 This allows the growth of high wavenumber modes to be disproportionately damped.
 However, `dndt_REG()` is currently only calibrated for `L = 4,6,8,20` &mdash; that is, optimal values of ![nu] and ![k] are available for these truncations only.
