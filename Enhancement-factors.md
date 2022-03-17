@@ -1,3 +1,4 @@
+## Introduction 
 If polycrystals are modelled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology, then bulk, directional strain-rate enhancement factors can be calculated given `a2` and `a4` (Rathmann and Lilien, 2021).
 
 The model assumes a linear combination of Taylor homogenization (constant strain rate over the polycrystal scale; ![taylor]) and Sachs homogenization (constant stress over the polycrystal scale; ![sachs]) schemes, such that the enhancement factors are given by:
@@ -7,6 +8,9 @@ The model assumes a linear combination of Taylor homogenization (constant strain
 Here, `D` is the bulk strain-rate tensor, `ei` are the three (`i=1,2,3`) coordinate basis vectors of interest (e.g. the `a2` eigenvectors), and `alpha` is the Sachs&mdash;Taylor weight.
 In this way, `Eij` for `i,j=0,0` is the longitudinal enhancement along `e1`, `Eij` for `i,j=0,1` is the `e1`&mdash;`e2` shear enhancement, and so on.
 
+<img src="https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/cube-crush-animation/cube-crush.gif">
+
+## Code example
 The below example shows how `Eij` may be calculated given `a2`, `a4`, or `nlm`, and further details can be found in Rathmann and Lilien (2021).
 ```python
 import numpy as np
@@ -40,7 +44,7 @@ Eij = sf.Eeiej(nlm, e1,e2,e3, Ecc,Eca,alpha,nprime) # 3x3 matrix
 # Eij[0,0] is the longitudinal enhancement along e1, Eij[0,1] is the e1--e2 shear enhancement, and so on.
 ```
 
-### Monocrystal parameters
+## Monocrystal parameters
 
 If `Ecc`, `Eca`, and `alpha` are instead allowed to vary, the bulk longitudinal (![Emm]) and shear (![Emt]) enhancement factors for a unidirectional fabric (c-axes perfectly aligned with the `m` direction, and `t` being the orthogonal to `m`) take the values (see `demo/enhancement-factor` or Rathmann & Lilien (2021) for details):
 
