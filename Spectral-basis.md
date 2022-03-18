@@ -1,5 +1,13 @@
 ## Spectral and tensorial representations
-Converting between spectral and tensorial representations is done by:
+Converting between spectral and tensorial representations is a linear problem in the sense that
+><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(2)}\equiv\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i = \bf{f}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2})">
+and
+><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(4)}\equiv\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i = \bf{g}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4})">
+where `f` and `g` are linear in their arguments.
+
+The below code examples show how this conversion can be done using specfab:
+
+[psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
