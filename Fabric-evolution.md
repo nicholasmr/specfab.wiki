@@ -125,7 +125,7 @@ By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/
 ## Continous dynamic recrystallization (CDRX) 
 
 Polygonization (rotation recrystallization, CDRX) accounts for the division of grains along internal sub-grain boundaries when exposed to bending stresses. In effect, CDRX reduces the average grain size upon grain division but does not necessarily change the orientation fabric much (Alley, 1992). The model follows Gödert (2003) by approximating the effect of CDRX on the orientation of grains as a Laplacian diffusive process (although such model will conserve the total number of c-axes/grains)
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi \quad\Longleftrightarrow\quad \frac{\partial}{\partial t} \psi_l^m={\Lambda}l(l{%2B}1)\psi_l^m.">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi \quad\Longrightarrow\quad \frac{\partial}{\partial t} \psi_l^m={\Lambda}l(l{%2B}1)\psi_l^m.">
 To model CDRX, add to the fabric operator `M` (in the above examples) the CDRX contribution:
 ```python
 M += Lam*dndt_CDRX(nlm)
