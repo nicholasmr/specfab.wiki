@@ -4,22 +4,22 @@ The below demos show how fabric evolution may be modelled for a material parcel 
 Given the spectral expansion of the c-axis distribution
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi),">
 fabric evolution processes can be written as matrix problems involving the (unknown) vector of complex-valued expansion coefficients (`nlm` in specfab):
-> <img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle\psi_l^m = \left[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right]^{\mathrm{T}}">
+> <img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{\psi} = \left[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right]^{\mathrm{T}}">
 such that 
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} (\psi_l^m)_i = M_{ij}(\psi_l^m)_j">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \bf{\psi} = \bf{M} \bf{\psi}">
 where the matrix (operator) `M` represents the effect of a given fabric process, which may depend on stress, strain-rate, temperature, etc.
 
 To get the total effect of multiple processes acting simultaneously, simply add the operators, e.g.:
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle M_{ij} = M_{ij}^{\mathrm{Lat. rot.}} %2B M_{ij}^{\mathrm{DDRX}} %2B \cdots">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{M} = \bf{M}^{\mathrm{Lat. rot.}} %2B \bf{M}^{\mathrm{DDRX}} %2B \cdots">
 
 ## Lattice rotation
 The strain-induced rotation of c-axes is modelled given the (local) velocity gradient tensor `ugrad` (Svendsen and Hutter, 1996).
-The model is a kinematic model in the sense that c-axes rotate in response to the bulk stretching, `D`, and spin, `W`, thereby allowing the detailed microscopic stress and strain rate fields to be neglected and hence interactions between neighbouring grains to be disregarded.
+The model is a kinematic model in the sense that c-axes rotate in response to the bulk rate of stretching, `D`, and spin, `W`, thereby allowing the detailed microscopic stress and strain rate fields to be neglected and hence interactions between neighbouring grains to be disregarded.
 By moreover requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), the rotation of a single c-axis (c-axis velocity field on the unit sphere) can be modelled as 
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{\dot{c}} = (\bf{W}-\bf{D}\cdot\bf{c}\otimes\bf{c} %2B \bf{c}\otimes\bf{c}\cdot\bf{D}) \cdot \bf{c} \quad\text{where}\quad \bf{\dot{c}} = \frac{\partial}{\partial t}\bf{c}">
 The corresponding effect on the continuous c-axis distribution is modelled as a conservative advection process on the surface of the unit sphere:
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = -\nabla_{S^2}\cdot(\psi\bf{\dot{c}})">
-which can be written as a matrix problem involving the vector of expansion coefficients, ![psilm] (Rathmann et al., 2021).
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = -\nabla_{S^2}\cdot(\psi\bf{\dot{c}}) \quad\Longleftrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}^{\mathrm{Lat. rot.}}\bf{\psi} ">
+where `M` is given analytically in Rathmann et al. (2021).
 
 ### c-axis velocity field 
 The below figure shows examples of the (normalized) c-axis velocity field in the case of (a) unconfined vertical pure shear, (b) confined vertical pure shear, and (c) vertical simple shear:
@@ -64,14 +64,14 @@ See also `demo/fabric-evolution`.
 
 ## Discontinous dynamic recrystallization (DDRX) 
 DDRX is modelled as a orientation decay/production process (Placidi and others, 2010) on the unit sphere:
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Gamma\psi = \Gamma_0(D-\langle D\rangle)\psi,">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Gamma\psi = \Gamma_0(D- {\scriptsize\langle} D {\scriptsize\rangle})\psi,">
 where ![decayratemag] is the decay-rate magnitude (`Gamma0` in specfab), and `D` is the "deformability" (not strain-rate) which depends on the local stress tensor `S`:
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle D = \frac{(\bf{S}\cdot\bf{S}):\bf{c}^2 - \bf{S}:\bf{c}^4:\bf{S}}{\bf{S}:\bf{S}}.">
 The average formability depends on the instantaneous fabric state (specifically, `a2` and `a4`), making the corresponding matrix problem nonlinear by conserving the total number of c-axes (grains), the latter arguably a crude approximation (see Rathmann and Lilien (2021) for further details).
 
 ### Normalized decay rate
 The normalized DDRX decay rate 
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\Gamma}{\Gamma_0} = D-\langle D\rangle">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\Gamma}{\Gamma_0} = D- {\scriptsize \langle} D {\scriptsize \rangle}">
 is an orientation dependent field that favours grain nucleation (orientation production) in the directions where the resolved basal-plane shear stress is maximal (and orientation decay elsewhere). 
 The below figure (see also `demo/ddrx-decayrate`) shows the normalized decay rate in the case of (a) unconfined vertical pure shear, (b) confined vertical pure shear, and (c) vertical simple shear (for details see Rathmann and Lilien, 2021):
 
