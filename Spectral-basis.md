@@ -32,7 +32,7 @@ a4 = sf.a4(nlm)
 print('a4 is: ', a4)
 ```
 
-**Notice:**
+### Deriving `nlm` from c-axis data (measurements)
 If you wish to determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure (i.e. expansion coefficients ![psilm] for `l<=4`), which includes the information contained in `a2`.
 
 ## ODF rotation
