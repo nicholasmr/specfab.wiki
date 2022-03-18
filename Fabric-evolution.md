@@ -3,7 +3,7 @@
 The below demos show how fabric evolution may be modelled for a material parcel (polycrystal) in a Lagrangian frame.<br>
 Given the spectral expansion of the c-axis distribution
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi),">
-fabric evolution processes can be written as matrix problems involving the (unknown) vector of expansion coefficients (`nlm` in specfab):
+fabric evolution processes can be written as matrix problems involving the (unknown) vector of complex-valued expansion coefficients (`nlm` in specfab):
 > <img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle\psi_l^m = \left[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right]^{\mathrm{T}}">
 such that 
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} (\psi_l^m)_i = M_{ij}(\psi_l^m)_j">
