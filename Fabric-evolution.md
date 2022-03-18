@@ -64,7 +64,7 @@ See also `demo/fabric-evolution`.
 
 ## Discontinous dynamic recrystallization (DDRX) 
 DDRX is modelled as a orientation decay/production process (Placidi and others, 2010) on the unit sphere:
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Gamma\psi = \Gamma_0(D- {\scriptsize\langle} D {\scriptsize\rangle})\psi  \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}^{\mathrm{DDRX}}\bf{\psi}">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Gamma_0(D- {\scriptsize\langle} D {\scriptsize\rangle})\psi \equiv \Gamma\psi   \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}^{\mathrm{DDRX}}\bf{\psi}">
 where ![decayratemag] is the decay-rate magnitude (`Gamma0` in specfab), and `D` is the "deformability" (not strain-rate) which depends on the local stress tensor `S`:
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle D = \frac{(\bf{S}\cdot\bf{S}):\bf{c}^2 - \bf{S}:\bf{c}^4:\bf{S}}{\bf{S}:\bf{S}}">
 The average formability depends on the instantaneous fabric state (specifically, `a2` and `a4`), making the corresponding matrix problem nonlinear by conserving the total number of c-axes (grains), the latter arguably a crude approximation (see Rathmann and Lilien (2021) for further details).
@@ -125,8 +125,8 @@ By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/
 ## Continous dynamic recrystallization (CDRX) 
 
 Polygonization (rotation recrystallization, CDRX) accounts for the division of grains along internal sub-grain boundaries when exposed to bending stresses. In effect, CDRX reduces the average grain size upon grain division but does not necessarily change the orientation fabric much (Alley, 1992). The model follows Gödert (2003) by approximating the effect of CDRX on the orientation of grains as a Laplacian diffusive process (although such model will conserve the total number of c-axes/grains)
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi \quad\Longrightarrow\quad \frac{\partial}{\partial t} \psi_l^m={\Lambda}l(l{%2B}1)\psi_l^m.">
-To model CDRX, add to the fabric operator `M` (in the above examples) the CDRX contribution:
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi \quad\Longrightarrow\quad \frac{\partial}{\partial t} \psi_l^m={\Lambda}l(l{%2B}1)\psi_l^m \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}^{\mathrm{CDRX}}\bf{\psi}">
+To model CDRX, add the CDRX contribution to the total fabric operator `M` (like in the above examples):
 ```python
 M += Lam*dndt_CDRX(nlm)
 ```
@@ -137,7 +137,7 @@ As ![psi] becomes anisotropic due to the above crystal fabric processes, the coe
 If the expansion series is truncated at ![leqL], then ![lgtL] modes cannot evolve, and the truncated solution will reach an unphysical quasi-steady state. To prevent this, regularization must be introduced.
 Specfab uses Laplacian hyper diffusion for regularization
 
-><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \frac{\partial}{\partial t} \psi_l^m={\nu}[l(l{%2B}1)]^{k}\psi_l^m">
+><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \frac{\partial}{\partial t} \psi_l^m={\nu}[l(l{%2B}1)]^{k}\psi_l^m \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}^{\mathrm{REG}}\bf{\psi}">
 
 that can be added to the fabric evolution operator (`M`) as follows:
 ```python
