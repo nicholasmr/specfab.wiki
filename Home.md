@@ -33,7 +33,7 @@ where the returned values are
 
 * The array of complex expansion coefficients is `nlm` =
 
-   ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \psi_l^m = \left(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right)">
+   ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{\psi} = \left[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right]">
 
 * The second-order structure tensor (3x3 matrix) is `a2` = 
 
