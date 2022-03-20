@@ -5,7 +5,7 @@ and
 ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(4)}\equiv\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i = \bf{g}(\psi_0^0,\psi_2^{-2},\cdots,\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4})">
 where `f` and `g` are linear in their arguments.
 
-The below code example shows this is done in practice using specfab:
+The below code example shows how this is done in practice using specfab:
 
 [psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
 ```python
