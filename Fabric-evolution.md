@@ -68,7 +68,7 @@ DDRX is modelled as a orientation decay/production process (Placidi and others, 
 where the decay rate
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \Gamma = \Gamma_0\left(D- {\scriptsize\langle} D {\scriptsize\rangle}\right)">
 depends on the decay-rate magnitude ![decayratemag]  (`Gamma0` in specfab), and the "deformability" `D` (not strain-rate) as a function of the stress tensor `S`:
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle D = \frac{(\bf{S}\cdot\bf{S}):\bf{c}^2 - \bf{S}:\bf{c}^4:\bf{S}}{\bf{S}:\bf{S}}">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle D = \frac{(\bf{S}\cdot\bf{S}):(\bf{c}\otimes\bf{c}) - \bf{S}:(\bf{c}\otimes\bf{c}\otimes\bf{c}\otimes\bf{c}):\bf{S}}{\bf{S}:\bf{S}}">
 The average deformability depends on the instantaneous fabric state (specifically, `a2` and `a4`), making the corresponding matrix problem nonlinear by conserving the total number of c-axes (grains), the latter arguably a crude approximation (see Rathmann and Lilien (2021) for further details).
 
 ### Normalized decay rate
