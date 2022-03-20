@@ -2,10 +2,10 @@
 Converting between spectral and tensorial representations is a linear problem in the sense that
 ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(2)}\equiv\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i = \bf{f}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2})">
 and
-><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(4)}\equiv\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i = \bf{g}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4})">
+><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(4)}\equiv\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i = \bf{g}(\psi_0^0,\psi_2^{-2},\cdots,\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4})">
 where `f` and `g` are linear in their arguments.
 
-The below code examples show how this conversion can be done using specfab:
+The below code example shows this is done in practice using specfab:
 
 [psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
 ```python
@@ -33,7 +33,7 @@ print('a4 is: ', a4)
 ```
 
 ### Deriving `nlm` from c-axis data (measurements)
-If you wish to determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure (i.e. expansion coefficients ![psilm] for `l<=4`), which includes the information contained in `a2`.
+To determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure (i.e. expansion coefficients ![psilm] for `l<=4`, which includes the information contained in `a2`).
 
 ## ODF rotation
 Rotating an ODF, given in terms of `nlm`, by `theta` about the y-axis (in the x-z plane) followed by `phi` about the z-axis (in the x-y plane) can accomplished by
