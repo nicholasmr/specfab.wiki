@@ -64,10 +64,12 @@ See also `demo/fabric-evolution`.
 
 ## Discontinous dynamic recrystallization (DDRX) 
 DDRX is modelled as a orientation decay/production process (Placidi and others, 2010) on the unit sphere:
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Gamma_0\left(D- {\scriptsize\langle} D {\scriptsize\rangle}\right)\psi \equiv \Gamma\psi   \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}^{\mathrm{DDRX}}\bf{\psi}">
-where ![decayratemag] is the decay-rate magnitude (`Gamma0` in specfab), and `D` is the "deformability" (not strain-rate) which depends on the local stress tensor `S`:
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Gamma\psi   \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}^{\mathrm{DDRX}}\bf{\psi}">
+where the decay rate
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \Gamma = \Gamma_0\left(D- {\scriptsize\langle} D {\scriptsize\rangle}\right)">
+depends on the decay-rate magnitude ![decayratemag]  (`Gamma0` in specfab), and the "deformability" `D` (not strain-rate) as a function of the stress tensor `S`:
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle D = \frac{(\bf{S}\cdot\bf{S}):\bf{c}^2 - \bf{S}:\bf{c}^4:\bf{S}}{\bf{S}:\bf{S}}">
-The average formability depends on the instantaneous fabric state (specifically, `a2` and `a4`), making the corresponding matrix problem nonlinear by conserving the total number of c-axes (grains), the latter arguably a crude approximation (see Rathmann and Lilien (2021) for further details).
+The average deformability depends on the instantaneous fabric state (specifically, `a2` and `a4`), making the corresponding matrix problem nonlinear by conserving the total number of c-axes (grains), the latter arguably a crude approximation (see Rathmann and Lilien (2021) for further details).
 
 ### Normalized decay rate
 The normalized DDRX decay rate 
