@@ -14,7 +14,6 @@ from specfabpy import specfabpy as sf
 lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case
 nlm = np.zeros((nlm_len), dtype=np.complex64) # array of expansion coefficients
 
-### a2 
 # a2 to nlm
 a2 = np.diag([0.0,0.25,0.75]) # any second-order structure tensor (not necessarily diagonal)
 nlm[:6] = sf.a2_to_nlm(a2) # l=2 expansion coefficients for corresponding ODF (a2 is normalized)
@@ -22,7 +21,6 @@ nlm[:6] = sf.a2_to_nlm(a2) # l=2 expansion coefficients for corresponding ODF (a
 a2 = sf.a2(nlm) 
 print('a2 is: ', a2)
 
-### a4
 # a4 to nlm
 p = np.array([0,0,1]) # unidirectional fabric where all c-axes are aligned with the z-direction
 a4 = np.einsum('i,j,k,l', p,p,p,p) # a4 if ODF = deltafunc(r-p) 
