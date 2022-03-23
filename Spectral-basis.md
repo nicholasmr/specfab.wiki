@@ -57,7 +57,8 @@ nlm_rot2 = sf.rotate_nlm4(nlm_rot1, 0, phi) # next rotate around z axis in x--y 
 [[https://github.com/nicholasmr/specfab/raw/main/tests/wigner-d-rotation-test/wigner-d-rotation-test.png|width=600px]]
 
 ## Reduced form
-Not all expansion coefficients are independent if the ODF is real, in which case ![psilmreal].
+Not all expansion coefficients are independent if the ODF is real, in which case 
+><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \psi_l^{-m}=(-1)^m(\psi_l^m)^*">
 This can be taken advantage of for large problems where many (e.g. gridded) ODFs need to be stored in memory, thereby effectively reducing the size of the problem. The reduced array of expansion coefficients, `rnlm`, can be constructed by:
 ```python
 import numpy as np
@@ -82,5 +83,4 @@ print('recovered:', nlm)
 ```
 
 [psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
-[psilmreal]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^{-m}=(-1)^m(\psi_l^m)^*
 [Lcap]: http://chart.apis.google.com/chart?cht=tx&chl=L
