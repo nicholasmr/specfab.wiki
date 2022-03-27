@@ -131,7 +131,7 @@ Polygonization (rotation recrystallization, CDRX) accounts for the division of g
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi \quad\Longrightarrow\quad \frac{\partial}{\partial t} \psi_l^m={\Lambda}l(l{%2B}1)\psi_l^m \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}_{\mathrm{CDRX}}\bf{\psi}">
 To model CDRX, add the CDRX contribution to the total fabric operator `M` (like in the above examples):
 ```python
-M += Lam*dndt_CDRX(nlm)
+M += Lam*sf.dndt_CDRX(nlm)
 ```
 where `Lam` is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. (Richards et al., 2021).
 
@@ -144,7 +144,7 @@ Specfab uses Laplacian hyper diffusion for regularization
 
 that can be added to the fabric evolution operator (`M`) as follows:
 ```python
-M += dndt_REG(nlm, D)
+M += sf.dndt_REG(nlm, D)
 ```
 This allows the growth of high wavenumber modes to be disproportionately damped.
 However, `dndt_REG()` is currently only calibrated for `L = 4,6,8,20` &mdash; that is, optimal values of ![nu] and ![k] are available for these truncations only.
