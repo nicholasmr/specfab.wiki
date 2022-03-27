@@ -11,7 +11,7 @@ such that
 where the matrix (operator) `M` represents the effect of a given fabric process, which may depend on stress, strain-rate, temperature, etc.
 
 To get the total effect of multiple processes acting simultaneously, simply add the operators, e.g.:
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{M} = \bf{M}_{\mathrm{LROT}} %2B \bf{M}_{\mathrm{DDRX}} %2B \bf{M}_{\mathrm{CDRX}} %2B \cdots">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{M} = \bf{M}_{\mathrm{LROT}} %2B \bf{M}_{\mathrm{DDRX}} %2B \bf{M}_{\mathrm{CDRX}} %2B \cdots \quad\text{(fabric operator)}">
 
 ## Lattice rotation
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-LROT.gif|width=600px]]
