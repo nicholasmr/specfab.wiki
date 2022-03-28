@@ -141,7 +141,12 @@ M += Lam*sf.dndt_CDRX(nlm)
 where `Lam` is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. (Richards et al., 2021).
 
 ## Regularization
-As ![psi] becomes anisotropic due to the above crystal fabric processes, the coefficients ![psilm] associated with high wavenumber modes (large ![l] and ![m], and thus small-scale structure) must increase in magnitude relative to the low wavenumber coefficients (small ![l] and ![m]). 
+[[https://raw.githubusercontent.com/nicholasmr/specfab/8afe59b8847e16761d69abcc5c8ec0327c85e61c/tests/calibrate-regularization/animation.gif|width=700px]]
+
+As ![psi] becomes anisotropic due to crystal fabric processes, the coefficients ![psilm] associated with high wavenumber modes (large ![l] and ![m], and thus small-scale structure) must increase in magnitude relative to the low wavenumber coefficients (small ![l] and ![m]). One way to visualize this is by the angular power spectrum
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle S(l) = \frac{1}{2l %2B 1} \sum_{m=-l}^l \left\vert \psi_l^m \right\vert^2 \quad\text{(angular power spectrum)}">
+which grows with time; e.g. the left-hand panel in in the above animation shows how the power spectrum evolves under lattice rotation for unconfined vertical compression (the dashed line denotes the delta-function spectrum).
+
 If the expansion series is truncated at ![leqL], then ![lgtL] modes cannot evolve, and the truncated solution will reach an unphysical quasi-steady state. To prevent this, regularization must be introduced.
 Specfab uses Laplacian hyper diffusion for regularization
 
@@ -151,7 +156,7 @@ that can be added to the fabric evolution operator (`M`) as follows:
 ```python
 M += sf.dndt_REG(nlm, D)
 ```
-This allows the growth of high wavenumber modes to be disproportionately damped.
+This allows the growth of high wavenumber modes to be disproportionately damped (green line compared to red line in animation above).
 However, `dndt_REG()` is currently only calibrated for `L = 4,6,8,20` &mdash; that is, optimal values of ![nu] and ![k] are available for these truncations only.
 
 As a rule of thumb, regularization affects the highest and next-highest modes ![lreg] and can therefore not be expected to evolve freely. 
