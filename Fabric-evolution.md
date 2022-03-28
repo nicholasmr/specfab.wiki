@@ -19,7 +19,7 @@ To get the total effect of multiple processes acting simultaneously, simply add 
 The strain-induced rotation of c-axes is modelled given the (local) velocity gradient tensor `ugrad` (Svendsen and Hutter, 1996).
 The model is a kinematic model in the sense that c-axes rotate in response to the bulk rate of stretching, `D`, and spin, `W`, thereby allowing the detailed microscopic stress and strain rate fields to be neglected and hence interactions between neighbouring grains to be disregarded.
 By moreover requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), the rotation of a single c-axis (c-axis velocity field on the unit sphere) can be modelled as 
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{\dot{c}} = (\bf{W}-\bf{D}\cdot\bf{c}\otimes\bf{c} %2B \bf{c}\otimes\bf{c}\cdot\bf{D}) \cdot \bf{c} \quad\text{where}\quad \bf{\dot{c}} = \frac{\partial}{\partial t}\bf{c}">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{\dot{c}} = (\bf{W}-\bf{D}\cdot\bf{c}\otimes\bf{c} %2B \bf{c}\otimes\bf{c}\cdot\bf{D}) \cdot \bf{c} \quad\text{where}\quad \bf{\dot{c}} = \frac{\partial}{\partial t}\bf{c}\quad\text{(c-axis velocity field)}">
 The corresponding effect on the continuous c-axis distribution is modelled as a conservative advection process on the surface of the unit sphere:
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = -\nabla_{S^2}\cdot(\psi\bf{\dot{c}}) \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}_{\mathrm{LROT}}\bf{\psi} ">
 where `M` is given analytically in Rathmann et al. (2021).
@@ -71,9 +71,9 @@ See also `demo/fabric-evolution`.
 DDRX is modelled as a orientation decay/production process (Placidi and others, 2010) on the unit sphere:
 ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Gamma\psi   \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}_{\mathrm{DDRX}}\bf{\psi}">
 where the decay rate
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \Gamma = \Gamma_0\left(D- {\scriptsize\langle} D {\scriptsize\rangle}\right)">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \Gamma = \Gamma_0\left(D- {\scriptsize\langle} D {\scriptsize\rangle}\right)\quad\text{(decay rate)}">
 depends on the decay-rate magnitude ![decayratemag]  (`Gamma0` in specfab), and the "deformability" `D` (not strain-rate) as a function of the stress tensor `S`:
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle D = \frac{(\bf{S}\cdot\bf{S}):(\bf{c}\otimes\bf{c}) - \bf{S}:(\bf{c}\otimes\bf{c}\otimes\bf{c}\otimes\bf{c}):\bf{S}}{\bf{S}:\bf{S}}">
+><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle D = \frac{(\bf{S}\cdot\bf{S}):(\bf{c}\otimes\bf{c}) - \bf{S}:(\bf{c}\otimes\bf{c}\otimes\bf{c}\otimes\bf{c}):\bf{S}}{\bf{S}:\bf{S}}\quad\text{(deformability)}">
 The average deformability depends on the instantaneous fabric state (specifically, `a2` and `a4`), making the corresponding matrix problem nonlinear by conserving the total number of c-axes (grains), the latter arguably a crude approximation (see Rathmann and Lilien (2021) for further details).
 
 ### Normalized decay rate
