@@ -2,8 +2,8 @@
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso_elasticity.png|width=400px]]
 
-Monocrystals of (e.g.) ice and olivine are approximately transversely isotropic in the basal plane. 
-The corresponding elastic constitutive equation involves five elastic Lamé parameters, and is available in specfab as follows:
+Monocrystals of (e.g.) ice and olivine are approximately transversely isotropic in the basal plane. <br>
+The corresponding elastic constitutive equation involves five elastic (Lamé) parameters:
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
@@ -20,7 +20,7 @@ straintensor = sf.strain_of_stress__tranisotropic(stresstensor, lam,mu, Elam,Emu
 ```
 
 ## Elastic phase velocities in an anisotropic medium
-The elastic quasi P- and S-wave velocities allowed in an arbitrary anisotropic polycrystal (arbitrary ODF) can be determined the following way:
+The elastic quasi P- and S-wave velocities permitted in an arbitrary anisotropic polycrystal (arbitrary ODF), composed of transversely isotropic grains, can be determined for any linear combination of Voigt and Reuss homogenization schemes (weight `alpha`):
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
