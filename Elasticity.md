@@ -21,7 +21,7 @@ straintensor = sf.strain_of_stress__tranisotropic(stresstensor, lam,mu, Elam,Emu
 ```
 
 ## Elastic phase velocities in an anisotropic medium
-The elastic quasi P- and S-wave velocities permitted in an arbitrary anisotropic polycrystal (arbitrary ODF), composed of transversely isotropic grains, can be determined for any linear combination of Voigt and Reuss homogenization schemes (weight `alpha`):
+The elastic quasi P- and S-wave velocities permitted in an arbitrary anisotropic polycrystal (arbitrary ODF), composed of transversely isotropic grains, can be determined for any linear combination (weight `alpha`) of Voigt and Reuss homogenization schemes (Rathmann et al., 2022):
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
