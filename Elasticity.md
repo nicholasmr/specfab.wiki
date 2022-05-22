@@ -1,6 +1,6 @@
 ## Linear transversely isotropic elastic material
 
-[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso_elasticity.png|width=400px]]
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso_elasticity.png|width=350px]]
 
 Monocrystals of e.g. ice and olivine are approximately transversely isotropic in the basal plane with stiffness matrix
 ><img src="https://render.githubusercontent.com/render/math?math=\bf{C}=%5Cbegin%7Bpmatrix%7D%20%0A%5Cgamma%20%26%20%5Clambda%20%26%20%5Chat%7B%5Clambda%7D%5Clambda%20%26%200%20%26%200%20%26%200%20%5C%5C%0A%5Clambda%20%26%20%5Cgamma%20%26%20%5Chat%7B%5Clambda%7D%5Clambda%20%26%200%20%26%200%20%26%200%20%5C%5C%0A%5Chat%7B%5Clambda%7D%5Clambda%20%26%20%5Chat%7B%5Clambda%7D%5Clambda%20%26%20%5Chat%7B%5Cgamma%7D%5Cgamma%20%26%200%20%26%200%20%26%200%20%5C%5C%0A0%20%26%200%20%26%200%20%26%20%5Chat%7B%5Cmu%7D%5Cmu%20%26%200%20%26%200%20%5C%5C%0A0%20%26%200%20%26%200%20%26%200%20%26%20%5Chat%7B%5Cmu%7D%5Cmu%20%26%200%20%5C%5C%0A0%20%26%200%20%26%200%20%26%200%20%26%200%20%26%20%5Cmu%0A%5Cend%7Bpmatrix%7D">
