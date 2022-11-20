@@ -22,7 +22,7 @@ $$ {\bf M} = {\bf M}_{\scriptsize\mathrm{LROT}} + {\bf M}_{\scriptsize\mathrm{DD
 ## Lattice rotation
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-LROT.gif|width=600px]]
 
-The strain-induced rotation of c-axes is modelled given the (local) velocity gradient tensor `ugrad` (Svendsen and Hutter, 1996).
+The strain-induced rotation of c-axes is modelled given the (local) velocity gradient tensor `ugrad` [(Svendsen and Hutter, 1996)](https://doi.org/10.3189/S0260305500013525).
 The model is a kinematic model in the sense that c-axes rotate in response to the bulk rate of stretching, `D`, and spin, `W`, thereby allowing the detailed microscopic stress and strain rate fields to be neglected and hence interactions between neighbouring grains to be disregarded.
 By moreover requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), the rotation of a single c-axis (c-axis velocity field on the unit sphere) can be modelled as 
 
@@ -82,13 +82,13 @@ See also `demo/fabric-evolution`.
 ## Discontinous dynamic recrystallization (DDRX) 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-DDRX.gif|width=600px]]
 
-DDRX is modelled as a orientation decay/production process (Placidi and others, 2010) on the unit sphere:
+DDRX is modelled as a orientation decay/production process [(Placidi and others, 2010)](https://doi.org/10.1007/s00161-009-0126-0) on the unit sphere:
 
 $$ \frac{\partial}{\partial t} \psi = \Gamma\psi   \quad\Longrightarrow\quad \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M}_{\mathrm{DDRX}}{\boldsymbol \psi}
 $$
 
 where the decay rate $\Gamma = \Gamma_0\left(D- {\langle} D {\rangle}\right)$
-depends on the decay-rate magnitude ![decayratemag]  (`Gamma0` in specfab), and the "deformability" `D` (not strain-rate) as a function of the stress tensor `S`:
+depends on the decay-rate magnitude $\Gamma_0$  (`Gamma0` in specfab), and the "deformability" `D` (not strain-rate) as a function of the stress tensor `S`:
 
 $$
 D = \frac{({\bf S}\cdot{\bf S}):({\bf c}\otimes{\bf c}) - {\bf S}:({\bf c}\otimes{\bf c}\otimes{\bf c}\otimes{\bf c}):{\bf S}}{{\bf S}:{\bf S}}\quad\text{(deformability)}
@@ -150,48 +150,48 @@ By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/
 -->
 
 ## Continous dynamic recrystallization (CDRX) 
+
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-CDRX.gif|width=600px]]
 
-Polygonization (rotation recrystallization, CDRX) accounts for the division of grains along internal sub-grain boundaries when exposed to bending stresses. In effect, CDRX reduces the average grain size upon grain division but does not necessarily change the orientation fabric much (Alley, 1992). The model follows Gödert (2003) by approximating the effect of CDRX on the orientation of grains as a Laplacian diffusive process (although such model will conserve the total number of c-axes/grains)
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi \quad\Longrightarrow\quad \frac{\partial}{\partial t} \psi_l^m={\Lambda}l(l{%2B}1)\psi_l^m \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}_{\mathrm{CDRX}}\bf{\psi}">
+Polygonization (rotation recrystallization, CDRX) accounts for the division of grains along internal sub-grain boundaries when exposed to bending stresses. In effect, CDRX reduces the average grain size upon grain division but does not necessarily change the orientation fabric much [(Alley, 1992)](https://doi.org/10.3189/S0022143000003658). The model follows [Gödert (2003)](https://doi.org/10.1007/s001610050095) by approximating the effect of CDRX on the orientation of grains as a Laplacian diffusive process (although such model will conserve the total number of c-axes/grains)
+
+$$\frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi 
+\quad\Longrightarrow\quad 
+\frac{\partial}{\partial t} \psi_l^m = {\Lambda}l(l+1)\psi_l^m \quad\Longrightarrow\quad \frac{\partial}{\partial t} {\boldsymbol\psi} = {\bf M}_{\mathrm{CDRX}}{\boldsymbol\psi}
+.
+$$
+
 To model CDRX, add the CDRX contribution to the total fabric operator `M` (like in the above examples):
 ```python
 M += Lam*sf.dndt_CDRX(nlm)
 ```
-where `Lam` is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. (Richards et al., 2021).
+where `Lam` is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. [(Richards et al., 2021)](https://doi.org/10.1016/j.epsl.2020.116718).
 
 ## Regularization
+
 [[https://raw.githubusercontent.com/nicholasmr/specfab/8afe59b8847e16761d69abcc5c8ec0327c85e61c/tests/calibrate-regularization/animation.gif|width=700px]]
 
-As ![psi] becomes anisotropic due to crystal fabric processes, the coefficients ![psilm] associated with high wavenumber modes (large ![l] and ![m], and thus small-scale structure) must increase in magnitude relative to the low wavenumber coefficients (small ![l] and ![m]). One way to visualize this is by the angular power spectrum
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle S(l) = \frac{1}{2l %2B 1} \sum_{m=-l}^l \left\vert \psi_l^m \right\vert^2 \quad\text{(angular power spectrum)}">
+As $\psi(\theta,\phi)$ becomes anisotropic due to crystal fabric processes, the coefficients $\psi_l^m$ associated with high wavenumber modes (large $l$ and $m$, and thus small-scale structure) must increase in magnitude relative to the low wavenumber coefficients (small $l$ and $m$). One way to visualize this is by the angular power spectrum
+
+$$ S(l) = \frac{1}{2l + 1} \sum_{m=-l}^l \left\vert \psi_l^m \right\vert^2 \quad\text{(angular power spectrum)}$$
+
 which grows with time; e.g. the left-hand panel in in the above animation shows how the power spectrum evolves under lattice rotation for unconfined vertical compression (the dashed line denotes the delta-function spectrum).
 
-If the expansion series is truncated at ![leqL], then ![lgtL] modes cannot evolve, and the truncated solution will reach an unphysical quasi-steady state. To prevent this, regularization must be introduced.
+If the expansion series is truncated at $l=L$, then $l{\gt}L$ modes cannot evolve, and the truncated solution will reach an unphysical quasi-steady state. To prevent this, regularization must be introduced.
 Specfab uses Laplacian hyper diffusion for regularization
 
-><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \frac{\partial}{\partial t} \psi_l^m={\nu}[l(l{%2B}1)]^{k}\psi_l^m \quad\Longrightarrow\quad \frac{\partial}{\partial t} \bf{\psi} = \bf{M}_{\mathrm{REG}}\bf{\psi}">
+$$ 
+\frac{\partial}{\partial t} \psi_l^m={\nu}[l(l+1)]^{k}\psi_l^m 
+\quad\Longrightarrow\quad 
+\frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M}_{\mathrm{REG}} {\boldsymbol \psi} 
+$$
 
-that can be added to the fabric evolution operator (`M`) as follows:
+that can be added to the fabric evolution operator `M` as follows:
 ```python
 M += sf.dndt_REG(nlm, D)
 ```
 This allows the growth of high wavenumber modes to be disproportionately damped (green line compared to red line in animation above).
-However, `dndt_REG()` is currently only calibrated for `L = 4,6,8,20` &mdash; that is, optimal values of ![nu] and ![k] are available for these truncations only.
+However, `dndt_REG()` is currently only calibrated for `L = 4,6,8,20` &mdash; that is, optimal values of $\nu$ and $k$ are only available for these truncations.
 
-As a rule of thumb, regularization affects the highest and next-highest modes ![lreg] and can therefore not be expected to evolve freely. 
-This, in turn, means that e.g. structure tensors (`a2` and `a4`) and directional enhancement factors will be affected unless ![Leight] is chosen. For further details, see `tests/calibrate-regularization`.
-
-[decayrate]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma
-[decayratenorm]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma/\Gamma_0
-[decayratemag]: http://chart.apis.google.com/chart?cht=tx&chl=\Gamma_0
-[k]: http://chart.apis.google.com/chart?cht=tx&chl=k
-[psi]: http://chart.apis.google.com/chart?cht=tx&chl=\psi(\theta,\phi)
-[psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
-[leqL]: http://chart.apis.google.com/chart?cht=tx&chl=l=L
-[lgtL]: http://chart.apis.google.com/chart?cht=tx&chl=l{\gt}L
-[lreg]: http://chart.apis.google.com/chart?cht=tx&chl=l{\geq}L-2
-[Leight]: http://chart.apis.google.com/chart?cht=tx&chl=L{\geq}8
-[nu]: http://chart.apis.google.com/chart?cht=tx&chl=\nu
-[l]: http://chart.apis.google.com/chart?cht=tx&chl=l
-[m]: http://chart.apis.google.com/chart?cht=tx&chl=m
+As a rule of thumb, regularization affects the highest and next-highest modes $l{\geq}L-2$ and can therefore not be expected to evolve freely. 
+This, in turn, means that e.g. structure tensors (`a2` and `a4`) and directional enhancement factors will be affected unless $L{\geq}8$ is chosen. For further details, see `tests/calibrate-regularization`.
