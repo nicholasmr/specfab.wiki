@@ -6,7 +6,7 @@ The Python demos require `specfabpy` and the latest version of `numpy` ([see ins
 
 | Demo | Keywords |
 | :--- | :--- |
-| [Fabric representation](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) | ODF spectral expansion series, structure tensors, plotting |
+| [Fabric representation](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) | ODF expansion series, structure tensors, plotting |
 | [Fabric evolution](https://github.com/nicholasmr/specfab/wiki/Fabric-evolution) | Lattice rotation, DDRX, CDRX, regularization |
 | [Rheologies](https://github.com/nicholasmr/specfab/wiki/Rheologies) | Transverse isotropy, othotropy |
 | [Elasticities](https://github.com/nicholasmr/specfab/wiki/Elasticity) | Transverse isotropy |
