@@ -1,3 +1,23 @@
+## ODF expansion series and notation
+
+The grain number distribution is in orientation space is 
+
+   ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi)">
+
+The grain orientation distribution function (ODF) is the normalized number distribution 
+
+   ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \frac{\psi(\theta,\phi)}{N} \quad\text{where}\quad N=\int_{S^2}{\psi}d\Omega=\sqrt{4\pi}\psi_0^0">
+
+The array of complex expansion coefficients is `nlm` =
+
+   ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{\psi} = \left[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right]">
+
+The second- and fourth-order structure tensors, `a2` and `a4`, are
+
+   ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(2)}=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i"> &nbsp;and&nbsp; <img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(4)}=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i">
+
+[psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
+
 ## Spectral and tensorial representations
 Converting between spectral and tensorial representations is a linear problem in the sense that
 ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(2)}\equiv\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i = \bf{f}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2})">
@@ -46,15 +66,82 @@ nlm = np.zeros((nlm_len), dtype=np.complex64) # array of expansion coefficients
 nlm[0:6] = sf.a2_to_nlm(a2) # l=2 expansion coefficients for corresponding ODF (a2 is normalized)
 
 # Rotate ODF
-# Assumes L=<4, larger L not yet implemented.
+# Assumes L=<12, larger L not yet implemented.
 theta = np.deg2rad(-45) 
 phi   = np.deg2rad(45)
-nlm_rot1 = sf.rotate_nlm4(nlm, theta, 0) # first rotate around y axis in x--z plane
-nlm_rot2 = sf.rotate_nlm4(nlm_rot1, 0, phi) # next rotate around z axis in x--y plane 
+nlm_rot1 = sf.rotate_nlm(nlm, theta, 0) # first rotate around y axis in x--z plane
+nlm_rot2 = sf.rotate_nlm(nlm_rot1, 0, phi) # next rotate around z axis in x--y plane 
 ```
 `nlm` and `nlm_rot*` can now [[be plotted|Plot-ODF]]:
 
 [[https://github.com/nicholasmr/specfab/raw/main/tests/wigner-d-rotation-test/wigner-d-rotation-test.png|width=600px]]
+
+## Plotting
+
+The orientation distribution function (ODF) can be plotted for a given `nlm` by:
+```python
+import numpy as np
+from specfabpy import specfabpy as sf
+lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case
+
+import scipy.special as sp
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
+import cmasher as cmr
+import cartopy.crs as ccrs
+
+def plot_ODF(nlm, lm, ax, geo, cmap='Greys', cblabel='$\psi/N$ (ODF)', lvls=np.linspace(0.0,0.4,9), tickintvl=4, latres=60, plotAxes=False):
+   
+    # Discretize over S^2
+    theta = np.linspace(0,   np.pi,   latres) # co-lat
+    phi   = np.linspace(0, 2*np.pi, 2*latres) # lon
+    phi, theta = np.meshgrid(phi, theta) # gridded 
+    lon, colat = phi, theta
+    lat = np.pi/2-colat
+    _,nlm_len = lm.shape
+    F = np.real(np.sum([ nlm[ii]*sp.sph_harm(lm[1][ii], lm[0][ii], phi,theta) for ii in np.arange(nlm_len) ], axis=0))
+    F[F<0] = 0 # hide numerical/truncation errors
+    
+    # Plot    
+    cmap = cmr.get_sub_cmap(cmap, 0.05, 1) # don't include pure white for visibility
+    h = ax.contourf(np.rad2deg(lon), np.rad2deg(lat), F, transform=ccrs.PlateCarree(), levels=lvls, extend='max', cmap=cmap, nchunk=5) # "nchunk" argument must be larger than 0 for constant-ODF (isotropy) to be plotted correctly.
+
+    # Add grid lines
+    kwargs_gridlines = {'ylocs':np.arange(-90,90+30,30), 'xlocs':np.arange(0,360+45,45), 'linewidth':0.5, 'color':'black', 'alpha':0.25, 'linestyle':'-'}
+    gl = ax.gridlines(crs=ccrs.PlateCarree(), **kwargs_gridlines)
+    gl.xlocator = mticker.FixedLocator(np.array([-135, -90, -45, 0, 90, 45, 135, 180]))
+
+    # Colorbar
+    cb = plt.colorbar(h, ax=ax, fraction=0.075, aspect=9,  orientation='horizontal', pad=0.1, ticks=lvls[::tickintvl])   
+    cb.set_label(cblabel)
+    cb.ax.xaxis.set_ticks(lvls, minor=True)
+    
+    if plotAxes:
+        ax.plot([0],[90], marker=r'$z$', ms=9, c='tab:red',   transform=geo) # z axis
+        ax.plot([90],[0], marker=r'$y$', ms=9, c='tab:blue',  transform=geo) # y axis
+        ax.plot([0],[0],  marker=r'$x$', ms=9, c='tab:green', transform=geo) # x axis
+
+    return h, cb   
+
+### Plot ODF
+    
+# Make synthetic ODF
+a2 = np.diag([0.0,0.5,0.5]) # an arbitrary a2
+nlm = np.zeros((nlm_len), dtype=np.complex64) # array of expansion coefficients
+nlm[:6] = sf.a2_to_nlm(a2) # a2 contains information about the lowest-order harmonics l=2 only
+
+# Setup figure
+fig = plt.figure(figsize=(3,4))
+inclination, rot = 45, +45 # view angle
+prj, geo = ccrs.Orthographic(rot, 90-inclination), ccrs.Geodetic()
+ax = plt.subplot(projection=prj)
+ax.set_global() # show entire S^2
+
+# Plot
+h, cb = plot_ODF(nlm, lm, ax, geo, plotAxes=True)
+fig.tight_layout()
+plt.show()
+```
 
 ## Reduced form
 Not all expansion coefficients are independent if the ODF is real, in which case 
