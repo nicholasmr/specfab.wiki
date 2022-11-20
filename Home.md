@@ -8,9 +8,11 @@ The Python demos require `specfabpy` and the latest version of `numpy` ([see ins
 | :--- | :--- |
 | [Fabric representation](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) | ODF spectral expansion series, structure tensors, plotting |
 | [Fabric evolution](https://github.com/nicholasmr/specfab/wiki/Fabric-evolution) | Lattice rotation, DDRX, CDRX, regularization |
-| [Bulk strain-rate enhancement factors](https://github.com/nicholasmr/specfab/wiki/Enhancement-factors) | $E_{ij}$, Taylor/Sachs homogenizations, single-crystal viscosities |
-| [Bulk rheologies](https://github.com/nicholasmr/specfab/wiki/Rheologies) | Transversely isotropic and orthotropic constitutive equations for fluids |
-| [Bulk elasticities](https://github.com/nicholasmr/specfab/wiki/Elasticity) | Anisotropic constitutive equations for elastic solids, elastic P- and S-wave velocities, single-crystal elastic constants|
+| [Rheologies](https://github.com/nicholasmr/specfab/wiki/Rheologies) | Transverse isotropy, othotropy |
+| [Bulk strain-rate enhancements](https://github.com/nicholasmr/specfab/wiki/Enhancement-factors) | Taylor/Sachs homogenizations, single-crystal viscosities |
+| [Elasticities](https://github.com/nicholasmr/specfab/wiki/Elasticity) | Transverse isotropy, single-crystal elastic constants|
+| [Bulk strain enhancements](https://github.com/nicholasmr/specfab/wiki/Enhancement-factors-strain) | Voigt/Reuss homogenizations, single-crystal viscosities |
+| [Wave propagation](https://github.com/nicholasmr/specfab/wiki/Wave-propagation) | Elastic (P,S) wave velocities, electromagnetic wave velocities |
 
 If in doubt or something is unclear, please don't hesitate to reach out.
 
