@@ -16,8 +16,6 @@ The second- and fourth-order structure tensors, `a2` and `a4`, are
 
    ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(2)}=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i"> &nbsp;and&nbsp; <img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(4)}=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i">
 
-[psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
-
 ## Spectral and tensorial representations
 Converting between spectral and tensorial representations is a linear problem in the sense that
 ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(2)}\equiv\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i = \bf{f}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2})">
