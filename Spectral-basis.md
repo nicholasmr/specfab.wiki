@@ -1,31 +1,37 @@
-## ODF expansion series and notation
+## ODF expansion 
 
 The grain number distribution is in orientation space is 
 
-   ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi)">
+$$ \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi) $$
 
 The grain orientation distribution function (ODF) is the normalized number distribution 
 
-   ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \frac{\psi(\theta,\phi)}{N} \quad\text{where}\quad N=\int_{S^2}{\psi}d\Omega=\sqrt{4\pi}\psi_0^0">
+$$ \mathrm{ODF} := \frac{\psi(\theta,\phi)}{N} \quad\text{where}\quad N=\int_{S^2}{\psi} d\Omega=\sqrt{4\pi}\psi_0^0 $$
 
 The array of complex expansion coefficients is `nlm` =
 
-   ><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{\psi} = \left[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right]">
+$$
+{\boldsymbol \psi} = \left[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right]
+$$
 
 The second- and fourth-order structure tensors, `a2` and `a4`, are
 
-   ><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(2)}=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i"> &nbsp;and&nbsp; <img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(4)}=\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i">
+$$ {\bf a}^{(2)}=\frac{1}{N}\sum_i^N{\bf c}_i\otimes{\bf c}_i $$
+
+$$ {\bf a}^{(4)}=\frac{1}{N}\sum_i^N{\bf c}_i\otimes{\bf c}_i\otimes{\bf c}_i\otimes{\bf c}_i $$
 
 ## Spectral and tensorial representations
+
 Converting between spectral and tensorial representations is a linear problem in the sense that
-><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(2)}\equiv\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i = \bf{f}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2})">
-and
-><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \bf{a}^{(4)}\equiv\frac{1}{N}\sum_i^N\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i\otimes\bf{c}_i = \bf{g}(\psi_0^0,\psi_2^{-2},\cdots,\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4})">
+
+$$ {\bf a}^{(2)} = {\bf f}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2}) $$
+
+$$ {\bf a}^{(4)} = {\bf g}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4}) $$
+
 where `f` and `g` are linear in their arguments.
 
 The below code example shows how this is done in practice using specfab:
 
-[psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
@@ -49,7 +55,7 @@ print('a4 is: ', a4)
 ```
 
 ### Deriving `nlm` from c-axis data (measurements)
-To determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure (i.e. expansion coefficients ![psilm] for `l<=4`, which includes the information contained in `a2`).
+To determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure (i.e. expansion coefficients $\psi_l^m$ for `l<=4`, which includes the information contained in `a2`).
 
 ## ODF rotation
 Rotating an ODF, given in terms of `nlm`, by `theta` about the y-axis (in the x-z plane) followed by `phi` about the z-axis (in the x-y plane) can accomplished by
@@ -142,8 +148,11 @@ plt.show()
 ```
 
 ## Reduced form
+
 Not all expansion coefficients are independent if the ODF is real, in which case 
-><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \psi_l^{-m}=(-1)^m(\psi_l^m)^*">
+
+$$ \psi_l^{-m}=(-1)^m(\psi_l^m)^* $$
+
 This can be taken advantage of for large problems where many (e.g. gridded) ODFs need to be stored in memory, thereby effectively reducing the size of the problem. The reduced array of expansion coefficients, `rnlm`, can be constructed by:
 ```python
 import numpy as np
@@ -166,6 +175,3 @@ print('reduced:', rnlm)
 nlm[:] = sf.rnlm_to_nlm(rnlm, nlm_len)
 print('recovered:', nlm)
 ```
-
-[psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
-[Lcap]: http://chart.apis.google.com/chart?cht=tx&chl=L
