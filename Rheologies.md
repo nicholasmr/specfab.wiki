@@ -1,4 +1,4 @@
-Different anisotropic power-law rheologies are supported in both forward ![fwdrheology] form and inverse ![invrheology] form, where ![strainrate] and ![stress] are the 3x3 strain-rate and deviatoric stress tensors, respectively.
+Different anisotropic power-law rheologies are supported in both forward $\bf{D}(\bf{S})$ form and inverse $\bf{S}(\bf{D})$ form, where $\bf{D}$ and $\bf{S}$ are the 3x3 strain-rate and deviatoric stress tensors, respectively.
 
 ## Transversely isotropic power-law rheology
 
@@ -51,15 +51,8 @@ S = sf.tau_of_eps__orthotropic_Pettit(D, A, n, m1,m2,m3, Eij)
 
 
 ## Validation for glacier ice
-By combining the orthotropic rheology with calculated [[directional enhancement factors|Enhancement-factors]] for a unidirectional fabric (perfectly aligned c-axes), observed strain-rate enhancements along the axis of compression (![vee]) on glacier ice-core samples can be reproduced (Rathmann and Lilien, 2022):
+By combining the orthotropic rheology with calculated [[directional enhancement factors|Strainrate-enhancement-factors]] for a unidirectional fabric (perfectly aligned c-axes), observed strain-rate enhancements along the axis of compression ( $v$ ) on glacier ice-core samples can be reproduced ([Rathmann and Lilien, 2022](https://doi.org/10.1017/jog.2022.33)):
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/rheology-compare/rheology-compare-Etheta.png|width=400px]]
 
-where ![theta] is the misorientation angle between the preferred c-axis direction and the compressive axis.
-
-[strainrate]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{D}
-[stress]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{S}
-[theta]: http://chart.apis.google.com/chart?cht=tx&chl=\theta
-[vee]: http://chart.apis.google.com/chart?cht=tx&chl=v
-[fwdrheology]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{D}(\bf{S})
-[invrheology]: http://chart.apis.google.com/chart?cht=tx&chl=\bf{S}(\bf{D})
+where $\theta$ is the misorientation angle between the preferred c-axis direction and the compressive axis.
