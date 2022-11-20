@@ -39,7 +39,7 @@ or
 
 $$ \frac{\partial}{\partial t} {\boldsymbol  \psi} = {\bf M}_{\mathrm{LROT}}{\boldsymbol \psi} , $$
 
-where ${\bf M}$ is given analytically in [Rathmann et al. (2021)](https://doi.org/10.1017/jog.2020.117).
+where ${\bf M}_{\mathrm{LROT}}$ is given analytically in [Rathmann et al. (2021)](https://doi.org/10.1017/jog.2020.117).
 
 ### c-axis velocity field 
 The below figure shows examples of the (normalized) c-axis velocity field in the case of (a) unconfined vertical pure shear, (b) confined vertical pure shear, and (c) vertical simple shear:
@@ -164,13 +164,13 @@ By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/
 
 Polygonization (rotation recrystallization, CDRX) accounts for the division of grains along internal sub-grain boundaries when exposed to bending stresses. In effect, CDRX reduces the average grain size upon grain division but does not necessarily change the orientation fabric much [(Alley, 1992)](https://doi.org/10.3189/S0022143000003658). The model follows [Gödert (2003)](https://doi.org/10.1007/s001610050095) by approximating the effect of CDRX on the orientation of grains as a Laplacian diffusive process (although such model will conserve the total number of c-axes/grains)
 
-$$\frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi 
-\quad\Longrightarrow\quad 
-\frac{\partial}{\partial t} \psi_l^m = {\Lambda}l(l+1)\psi_l^m \quad\Longrightarrow\quad \frac{\partial}{\partial t} {\boldsymbol\psi} = {\bf M}_{\mathrm{CDRX}}{\boldsymbol\psi}
-.
-$$
+$$\frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi $$
 
-To model CDRX, add the CDRX contribution to the total fabric operator `M` (like in the above examples):
+or
+
+$$ \frac{\partial}{\partial t} {\boldsymbol\psi} = {\bf M}_{\mathrm{CDRX}}{\boldsymbol\psi} . $$
+
+To model CDRX, add the CDRX contribution to the total fabric operator ${\bf M}$ (like in the above examples):
 ```python
 M += Lam*sf.dndt_CDRX(nlm)
 ```
@@ -189,18 +189,18 @@ which grows with time; e.g. the left-hand panel in in the above animation shows 
 If the expansion series is truncated at $l=L$, then $l{\gt}L$ modes cannot evolve, and the truncated solution will reach an unphysical quasi-steady state. To prevent this, regularization must be introduced.
 Specfab uses Laplacian hyper diffusion for regularization
 
-$$ 
-\frac{\partial}{\partial t} \psi_l^m={\nu}[l(l+1)]^{k}\psi_l^m 
-\quad\Longrightarrow\quad 
-\frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M}_{\mathrm{REG}} {\boldsymbol \psi} 
-$$
+$$ \frac{\partial}{\partial t} \psi_l^m={\nu}[l(l+1)]^{k}\psi_l^m $$
 
-that can be added to the fabric evolution operator `M` as follows:
+or
+
+$$ \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M}_{\mathrm{REG}} {\boldsymbol \psi} $$
+
+that can be added to the fabric evolution operator ${\bf M}$ as follows:
 ```python
 M += sf.dndt_REG(nlm, D)
 ```
 This allows the growth of high wavenumber modes to be disproportionately damped (green line compared to red line in animation above).
-However, `dndt_REG()` is currently only calibrated for `L = 4,6,8,20` &mdash; that is, optimal values of $\nu$ and $k$ are only available for these truncations.
+However, `sf.dndt_REG()` is currently only calibrated for $L = 4,6,8,20$ &mdash; that is, optimal values of $\nu$ and $k$ are only available for these truncations.
 
 As a rule of thumb, regularization affects the highest and next-highest modes $l{\geq}L-2$ and can therefore not be expected to evolve freely. 
 This, in turn, means that e.g. structure tensors (`a2` and `a4`) and directional enhancement factors will be affected unless $L{\geq}8$ is chosen. For further details, see `tests/calibrate-regularization`.
