@@ -70,7 +70,7 @@ phi   = np.deg2rad(45)
 nlm_rot1 = sf.rotate_nlm(nlm, theta, 0) # first rotate around y axis in x--z plane
 nlm_rot2 = sf.rotate_nlm(nlm_rot1, 0, phi) # next rotate around z axis in x--y plane 
 ```
-`nlm` and `nlm_rot*` can now [[be plotted|Plot-ODF]]:
+`nlm` and `nlm_rot*` can now be plotted (see below):
 
 [[https://github.com/nicholasmr/specfab/raw/main/tests/wigner-d-rotation-test/wigner-d-rotation-test.png|width=600px]]
 
