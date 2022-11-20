@@ -1,6 +1,6 @@
 Different anisotropic power-law rheologies are supported in both forward ${\bf D}({\bf S})$ form and inverse ${\bf S}({\bf D})$ form, where $\bf{D}$ and $\bf{S}$ are the 3x3 strain-rate and deviatoric stress tensors, respectively.
 
-## Transversely isotropic power-law rheology
+## Transversely isotropic power law
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso_rheology.png|width=300px]]
 
@@ -20,7 +20,7 @@ lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case, though spe
 D = sf.eps_of_tau__tranisotropic(S, A, n, m, Emm, Emt) 
 S = sf.tau_of_eps__tranisotropic(D, A, n, m, Emm, Emt) 
 ```
-## Orthotropic power-law rheology
+## Orthotropic power law
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/orthotropic_rheology.png|width=400px]]
 
