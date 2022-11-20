@@ -3,12 +3,14 @@
 # Python demos
 
 The Python demos require `specfabpy` and the latest version of `numpy` (see main [README page](https://github.com/nicholasmr/specfab#installation)).
-* [[ODF representation: structure tensors and expansion coefficients|Spectral-basis]]
-* [[Plotting ODFs|Plot-ODF]]
-* [[Fabric evolution processes|Fabric-evolution]]
-* [[Bulk strain-rate enhancement factors|Enhancement-factors]]
-* [[Bulk elasticity|Elasticity]]
-* [[Rheologies|Rheologies]]
+
+| Demo | Keywords |
+| :--- | :--- |
+| [ODF representation](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) | Expansion coefficients, structure tensors, plotting, ...  |
+| [Fabric evolution](https://github.com/nicholasmr/specfab/wiki/Fabric-evolution) | Lattice rotation, DDRX, CDRX, regularization |
+| [Bulk strain-rate enhancement factors](https://github.com/nicholasmr/specfab/wiki/Enhancement-factors) | $E_{ij}$, Taylor/Sachs homogenizations, single-crystal viscosities |
+| [Bulk rheologies](https://github.com/nicholasmr/specfab/wiki/Rheologies) | Transversely isotropic and orthotropic constitutive equations for fluids |
+| [Bulk elasticities](https://github.com/nicholasmr/specfab/wiki/Elasticity) | Anisotropic constitutive equations for elastic solids, elastic P- and S-wave velocities, single-crystal elastic constants|
 
 If in doubt or something is unclear, please don't hesitate to reach out.
 
