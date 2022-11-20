@@ -25,7 +25,7 @@ from specfabpy import specfabpy as sf
 lm, nlm_len = sf.init(10) # L=10 truncation is sufficient for many cases
 ```
 where the returned values are
-* `nlm_len = len(nlm)` is the number of complex expansion coefficients, ![psilm], when the series is truncated at `l=L`
-* `lm` is the list of integers (`l`,`m`) associated with each ![psilm] in the expansion-coefficient array `nlm`
+* `nlm_len = len(nlm)` is the number of complex expansion coefficients, $\psi_l^m$, when the series is truncated at $l=L$
+* `lm` is the list of integers (`l`,`m`) associated with each $\psi_l^m$ in the expansion-coefficient array `nlm`
 
 [psilm]: http://chart.apis.google.com/chart?cht=tx&chl=\psi_l^m
