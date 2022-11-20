@@ -3,7 +3,7 @@ If polycrystals are modeled as an ensemble of interactionless monocrystals that 
 
 The model assumes a linear combination of Taylor homogenization (constant strain rate over the polycrystal scale; $\langle\bf{D}\rangle=\bf{D}$) and Sachs homogenization (constant stress over the polycrystal scale; $\langle\bf{S}\rangle=\bf{S}$) schemes, such that the enhancement factors are given by:
 
-><img src="https://render.githubusercontent.com/render/math?math=\Large E_{ij}=\equiv\frac{(\bf{D})_{ij}}{(\bf{D}_{\mathrm{iso}})_{ij}}=(1-\alpha)E_{ij}^{\mathrm{Sachs}}%2B{\alpha}E_{ij}^{\mathrm{Taylor}}">
+$$ E_{ij} = \frac{({\bf D})_{\scriptsize ij}}{({\bf D}_{\scriptsize\mathrm{iso}})_{\scriptsize ij}}=(1-\alpha)E_{ij}^{\mathrm{Sachs}} + {\alpha}E_{ij}^{\mathrm{Taylor}} $$
 
 Here, `D` is the bulk strain-rate tensor, `ei` are the three (`i=1,2,3`) coordinate basis vectors of interest (e.g. the `a2` eigenvectors), and `alpha` is the Sachs&mdash;Taylor weight.
 In this way, `Eij` for `i,j=0,0` is the longitudinal enhancement along `e1`, `Eij` for `i,j=0,1` is the `e1`&mdash;`e2` shear enhancement, and so on.
