@@ -1,4 +1,4 @@
-Different anisotropic power-law rheologies are supported in both forward $\bf{D}(\bf{S})$ form and inverse $\bf{S}(\bf{D})$ form, where $\bf{D}$ and $\bf{S}$ are the 3x3 strain-rate and deviatoric stress tensors, respectively.
+Different anisotropic power-law rheologies are supported in both forward ${\bf D}({\bf S})$ form and inverse ${\bf S}({\bf D})$ form, where $\bf{D}$ and $\bf{S}$ are the 3x3 strain-rate and deviatoric stress tensors, respectively.
 
 ## Transversely isotropic power-law rheology
 
