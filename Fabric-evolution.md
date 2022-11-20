@@ -3,15 +3,22 @@
 The below demos show how fabric evolution may be modelled for a material parcel (polycrystal) in a Lagrangian frame.
 <br><br>
 Given a c-axis distribution expanded in terms of spherical harmonics:
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi) \quad\text{(c-axis distribution function)}">
+
+$$ \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi) \quad\text{(c-axis distribution function)} $$
+
 fabric evolution processes can be written as matrix problems involving the vector of complex-valued expansion coefficients (`nlm` in specfab):
-> <img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{\psi} = \left[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right]^{\mathrm{T}} \quad\text{(fabric state vector)}">
+
+$$ {\boldsymbol \psi} = \left[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right]^{\mathrm{T}} \quad\text{(fabric state vector)}$$
+
 such that 
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \frac{\partial}{\partial t} \bf{\psi} = \bf{M} \bf{\psi} \quad\text{(fabric evolution)}">
+
+$$ \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M} {\boldsymbol \psi} \quad\text{(fabric evolution)}$$
+
 where the matrix (operator) `M` represents the effect of a given fabric process, which may depend on stress, strain-rate, temperature, etc.
 
 To get the total effect of multiple processes acting simultaneously, simply add the operators, e.g.:
-><img src="https://render.githubusercontent.com/render/math?math=\large\displaystyle \bf{M} = \bf{M}_{\mathrm{LROT}} %2B \bf{M}_{\mathrm{DDRX}} %2B \bf{M}_{\mathrm{CDRX}} %2B \cdots \quad\text{(fabric operator)}">
+
+$$ {\bf M} = {\bf M}_{\scriptsize\mathrm{LROT}} + {\bf M}_{\scriptsize\mathrm{DDRX}} + {\bf M}_{\mathrm{CDRX}} + \cdots \quad\text{(fabric operator)} $$
 
 ## Lattice rotation
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-LROT.gif|width=600px]]
