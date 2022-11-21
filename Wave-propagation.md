@@ -1,6 +1,8 @@
 ## Elastic wave velocities
 
-The elastic quasi P- and S-wave velocities permitted in an arbitrary anisotropic polycrystal (arbitrary ODF), composed of transversely isotropic grains, can be determined for any linear combination (weight `alpha`) of Voigt and Reuss homogenization schemes ([Rathmann et al., 2022](https://doi.org/10.1098/rspa.2022.0574)):
+The elastic quasi P- and S-wave velocities permitted in an arbitrary anisotropic polycrystal (arbitrary ODF), composed of transversely isotropic grains can be determined for any linear combination (weight `alpha`) of Voigt and Reuss homogenization schemes ([Rathmann et al., 2022](https://doi.org/10.1098/rspa.2022.0574)).
+
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso-elasticity-grain.png|width=200px]]
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
