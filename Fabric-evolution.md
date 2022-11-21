@@ -21,7 +21,7 @@ To get the total effect of multiple processes acting simultaneously, simply add 
 $$ {\bf M} = {\bf M_{\mathrm{LROT}}} + {\bf M_{\mathrm{DDRX}}} + {\bf M_{\mathrm{CDRX}}} + \cdots \quad\text{(fabric operator)} . $$
 
 ### Modes of deformation
-In the following, three different modes of deformation are used to demonstrate the effect of different fabric processes:
+In the following, three modes of deformation/stress are used to demonstrate the effect of different fabric processes:
 <br><br>
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/deformation-modes.png|width=630px]]
 
