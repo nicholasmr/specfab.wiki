@@ -1,21 +1,26 @@
 ## Definition 
-If polycrystals are modeled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology, then bulk, directional strain-rate enhancement factors can be calculated given [structure tensors](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) `a2` and `a4` ([Rathmann and Lilien, 2021](https://doi.org/10.1017/jog.2021.88)).
+If polycrystals are modeled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology (characterized by the directional longitudinal and shear enhancements $E_{cc}$ and $E_{ca}$)
+then bulk, directional strain-rate enhancement factors can be calculated given [structure tensors](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) `a2` and `a4` ([Rathmann and Lilien, 2021](https://doi.org/10.1017/jog.2021.88)).
+
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso-rheology-grain.png|width=200px]]
 
 The model assumes a linear combination of Taylor homogenization (constant strain rate over the polycrystal scale; $\langle\bf{D}\rangle=\bf{D}$) and Sachs homogenization (constant stress over the polycrystal scale; $\langle\bf{S}\rangle=\bf{S}$) schemes, such that the enhancement factors are given by:
 
 $$ 
 E_{ij} = \frac{{\bf D} : {\bf e_{\mathit{i}}}\otimes{\bf e_{\mathit{j}}}}{{\bf D_{\mathrm{iso}}} : {\bf e_{\mathit{i}} }\otimes{\bf e_{\mathit{j}}} }=(1-\alpha)E_{ij}^{\mathrm{Sachs}} + {\alpha}E_{ij}^{\mathrm{Taylor}} 
+\quad\text{(Enhancement-factor tensor)}
 $$
 
-Here, ${\bf D}$ is the bulk strain-rate tensor, ${\bf e}_{i}$ are the three ( $i=1,2,3$ ) coordinate basis vectors of interest (e.g. the `a2` eigenvectors), and $\alpha$ is the Sachs&mdash;Taylor weight. 
-
+Here ${\bf D}$ is the bulk strain-rate tensor, ${\bf e}_{i}$ are the three ( $i=1,2,3$ ) directions of interest (typically `a2` eigenvectors), and $\alpha$ is the Sachs&mdash;Taylor weight. 
 In this way
 * ${E_{ij}}$ for $i,j=0,0$ is the longitudinal enhancement along ${\bf e}_{1}$
 * ${E_{ij}}$ for $i,j=0,1$ is the 0&mdash;1 shear-component enhancement
 
 and so on.
 
-<img src="https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/cube-crush-animation/cube-crush.gif">
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/enhancement-tensor.png|width=250px]]
+
+<!-- <img src="https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/cube-crush-animation/cube-crush.gif"> -->
 
 ## Example
 The below example shows how $E_{ij}$ may be calculated given `a2`, `a4`, or `nlm`, and further details can be found in [Rathmann and Lilien (2021)](https://doi.org/10.1017/jog.2021.88).
