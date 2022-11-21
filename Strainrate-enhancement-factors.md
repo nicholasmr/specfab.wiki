@@ -8,10 +8,9 @@ E_{ij} = \frac{{\bf D} : {\bf e_{\mathit{i}}}\otimes{\bf e_{\mathit{j}}}}{{\bf D
 $$
 
 Here, ${\bf D}$ is the bulk strain-rate tensor, ${\bf e}_{i}$ are the three ( $i=1,2,3$ ) coordinate basis vectors of interest (e.g. the `a2` eigenvectors), and $\alpha$ is the Sachs&mdash;Taylor weight. 
+
 In this way
-
 * ${E_{ij}}$ for $i,j=0,0$ is the longitudinal enhancement along ${\bf e}_{1}$
-
 * ${E_{ij}}$ for $i,j=0,1$ is the 0&mdash;1 shear-component enhancement
 
 and so on.
