@@ -17,7 +17,7 @@ $$ \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M} {\boldsymbol \psi} \
 where the operator (matrix) ${\bf M}$ represents the effect of a given fabric process, which may depend on stress, strain-rate, temperature, etc.<br>
 To get the total effect of multiple processes acting simultaneously, simply add the operators, e.g.:
 
-$$ {\bf M} = {\bf M}_{\scriptsize\mathrm{LROT}} + {\bf M}_{\scriptsize\mathrm{DDRX}} + {\bf M}_{\mathrm{CDRX}} + \cdots \quad\text{(fabric operator)} . $$
+$$ {\bf M} = {\bf M_{\mathrm{LROT}}} + {\bf M_{\mathrm{DDRX}}} + {\bf M_{\mathrm{CDRX}}} + \cdots \quad\text{(fabric operator)} . $$
 
 ## Lattice rotation
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-LROT.gif|width=600px]]
@@ -37,9 +37,9 @@ $$ \frac{\partial}{\partial t} \psi = -\nabla_{S^2}\cdot(\psi{\bf \dot{c}}) $$
 
 or
 
-$$ \frac{\partial}{\partial t} {\boldsymbol  \psi} = {\bf M}_{\mathrm{LROT}}{\boldsymbol \psi} , $$
+$$ \frac{\partial}{\partial t} {\boldsymbol  \psi} = {\bf M_{\mathrm{LROT}}}{\boldsymbol \psi} \quad\text{(matrix representation)}, $$
 
-where ${\bf M}_{\mathrm{LROT}}$ is given analytically in [Rathmann et al. (2021)](https://doi.org/10.1017/jog.2020.117).
+where ${\bf M_{\mathrm{LROT}}}$ is given analytically in [Rathmann et al. (2021)](https://doi.org/10.1017/jog.2020.117).
 
 ### c-axis velocity field 
 The below figure shows examples of the (normalized) c-axis velocity field in the case of (a) unconfined vertical pure shear, (b) confined vertical pure shear, and (c) vertical simple shear:
@@ -91,11 +91,11 @@ $$ \frac{\partial}{\partial t} \psi = \Gamma\psi $$
 
 or
 
-$$ \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M}_{\mathrm{DDRX}}{\boldsymbol \psi}, $$
+$$ \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M_{\mathrm{DDRX}}}{\boldsymbol \psi} \quad\text{(matrix representation)}, $$
 
 where the decay rate 
 
-$$\Gamma = \Gamma_0\left(D- {\langle} D {\rangle}\right)$$
+$$\Gamma = \Gamma_0\left(D- {\langle} D {\rangle}\right) \quad\text{(decay rate)}$$
 
 depends on the decay-rate magnitude $\Gamma_0$  (`Gamma0` in specfab), and the "deformability" $D$ as a function of the stress tensor ${\bf S}$:
 
@@ -168,7 +168,7 @@ $$\frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi $$
 
 or
 
-$$ \frac{\partial}{\partial t} {\boldsymbol\psi} = {\bf M}_{\mathrm{CDRX}}{\boldsymbol\psi} . $$
+$$ \frac{\partial}{\partial t} {\boldsymbol\psi} = {\bf M_{\mathrm{CDRX}}}{\boldsymbol\psi} \quad\text{(matrix representation)}. $$
 
 To model CDRX, add the CDRX contribution to the total fabric operator ${\bf M}$ (like in the above examples):
 ```python
@@ -193,7 +193,7 @@ $$ \frac{\partial}{\partial t} \psi_l^m={\nu}[l(l+1)]^{k}\psi_l^m $$
 
 or
 
-$$ \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M}_{\mathrm{REG}} {\boldsymbol \psi} $$
+$$ \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M_{\mathrm{REG}}} {\boldsymbol \psi} \quad\text{(matrix representation)} $$
 
 that can be added to the fabric evolution operator ${\bf M}$ as follows:
 ```python
