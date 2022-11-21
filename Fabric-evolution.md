@@ -1,7 +1,8 @@
 ## Introduction
 
 The below demos show how fabric evolution may be modelled for a material parcel (polycrystal) in a Lagrangian frame.
-<br><br>
+
+### Notation
 Given a c-axis distribution expanded in terms of spherical harmonics:
 
 $$ \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi) \quad\text{(c-axis distribution function)}, $$
@@ -18,6 +19,11 @@ where the operator (matrix) ${\bf M}$ represents the effect of a given fabric pr
 To get the total effect of multiple processes acting simultaneously, simply add the operators, e.g.:
 
 $$ {\bf M} = {\bf M_{\mathrm{LROT}}} + {\bf M_{\mathrm{DDRX}}} + {\bf M_{\mathrm{CDRX}}} + \cdots \quad\text{(fabric operator)} . $$
+
+### Modes of deformation
+In the following, three different modes of deformation are used to demonstrate the effect of the different processes:
+<br><br>
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/deformation-modes.png|width=630px]]
 
 ## Lattice rotation
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-LROT.gif|width=600px]]
