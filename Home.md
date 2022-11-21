@@ -1,5 +1,3 @@
-## Python demos
-
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/logo.jpg|width=150px]]
 
 The Python demos require `specfabpy` and the latest version of `numpy` ([see installation](https://github.com/nicholasmr/specfab#installation)).
