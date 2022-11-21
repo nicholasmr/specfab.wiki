@@ -1,3 +1,7 @@
+Elastic constitutive equations are given in forward ${\bf E}({\bf S})$ form and inverse ${\bf S}({\bf E})$ form, where $\bf{E}$ and $\bf{S}$ are the 3x3 strain and stress tensors, respectively.
+<br>
+Note that ${\bf E}$ is to be distinguished from them enhancement-factor matrix $E_{ij} $.
+
 ## Transversely isotropic linear elastic
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso_elasticity.png|width=300px]]
@@ -16,6 +20,6 @@ lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case, though spe
 # Elam,Emu,Egam: anisotropic Lame enhancement factors (see figure above)
 # m:             rotational symmetry axis
 lam,mu,Elam,Emu,Egam = sf.Cij_to_Lame(C11,C33,C55,C12,C13) # Get Lame parameters from unique stiffness matrix entries
-stresstensor = sf.stress_of_strain__tranisotropic(straintensor, lam,mu, Elam,Emu,Egam,m)
-straintensor = sf.strain_of_stress__tranisotropic(stresstensor, lam,mu, Elam,Emu,Egam,m)
+S = sf.stress_of_strain__tranisotropic(E, lam,mu, Elam,Emu,Egam,m)
+E = sf.strain_of_stress__tranisotropic(S, lam,mu, Elam,Emu,Egam,m)
 ```
