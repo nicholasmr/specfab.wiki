@@ -85,7 +85,7 @@ See also `demo/fabric-evolution`.
 ## Discontinous dynamic recrystallization (DDRX) 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-DDRX.gif|width=600px]]
 
-DDRX is modelled as a orientation decay/production process [(Placidi and others, 2010)](https://doi.org/10.1007/s00161-009-0126-0) on the unit sphere:
+DDRX is modelled as a orientation decay/production process on the unit sphere [(Placidi and others, 2010)](https://doi.org/10.1007/s00161-009-0126-0):
 
 $$ \frac{\partial}{\partial t} \psi = \Gamma\psi $$
 
@@ -104,7 +104,7 @@ D = \frac{({\bf S}\cdot{\bf S}):({\bf c}\otimes{\bf c}) - {\bf S}:({\bf c}\otime
 .
 $$
 
-The average deformability depends on the instantaneous fabric state (specifically, structure tensors `a2` and `a4`), making the corresponding matrix problem nonlinear by conserving the total number of c-axes (grains), the latter arguably a crude approximation (see [Rathmann and Lilien (2021)](https://doi.org/10.1017/jog.2021.88) for further details).
+The average deformability depends on the instantaneous fabric state (specifically, [structure tensors](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) `a2` and `a4`), making the corresponding matrix problem nonlinear by conserving the total number of c-axes (grains), the latter arguably a crude approximation (see [Rathmann and Lilien (2021)](https://doi.org/10.1017/jog.2021.88) for further details).
 
 ### Normalized decay rate
 
@@ -180,7 +180,7 @@ where `Lam` (i.e. $\Lambda$) is the CDRX rate-factor magnitude that possibly dep
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/8afe59b8847e16761d69abcc5c8ec0327c85e61c/tests/calibrate-regularization/animation.gif|width=700px]]
 
-As $\psi(\theta,\phi)$ becomes anisotropic due to crystal fabric processes, the coefficients $\psi_l^m$ associated with high wavenumber modes (large $l$ and $m$, and thus small-scale structure) must increase in magnitude relative to the low wavenumber coefficients (small $l$ and $m$). One way to visualize this is by the angular power spectrum
+As $\psi(\theta,\phi)$ becomes anisotropic due to crystal fabric processes, the coefficients $\psi_l^m$ associated with high wavenumber modes (large $l$ and $m$, and thus small-scale structure) must increase in magnitude relative to the low wavenumber coefficients (small $l$ and $m$). One way to visualize this is by the [angular power spectrum](https://en.wikipedia.org/wiki/Spherical_harmonics#Spectrum_analysis)
 
 $$ S(l) = \frac{1}{2l + 1} \sum_{m=-l}^l \left\vert \psi_l^m \right\vert^2 \quad\text{(angular power spectrum)}$$
 
@@ -203,4 +203,4 @@ This allows the growth of high wavenumber modes to be disproportionately damped 
 However, `sf.dndt_REG()` is currently only calibrated for $L = 4,6,8,20$ &mdash; that is, optimal values of $\nu$ and $k$ are only available for these truncations.
 
 As a rule of thumb, regularization affects the highest and next-highest modes $l{\geq}L-2$ and can therefore not be expected to evolve freely. 
-This, in turn, means that e.g. structure tensors (`a2` and `a4`) and directional enhancement factors will be affected unless $L{\geq}8$ is chosen. For further details, see `tests/calibrate-regularization`.
+This, in turn, means that e.g. [structure tensors](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) (`a2` and `a4`) and directional [enhancement factors](https://github.com/nicholasmr/specfab/wiki/Strainrate-enhancement-factors) ( $E_{ij} $) will be affected unless $L{\geq}8$ is chosen. For further details, see `tests/calibrate-regularization`.
