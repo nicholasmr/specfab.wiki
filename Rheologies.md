@@ -2,7 +2,7 @@ Different anisotropic power-law rheologies are supported in both forward ${\bf D
 
 ## Transversely isotropic power law
 
-[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso_rheology.png|width=300px]]
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso-rheology.png|width=300px]]
 
 ```python
 import numpy as np
@@ -22,7 +22,7 @@ S = sf.tau_of_eps__tranisotropic(D, A, n, m, Emm, Emt)
 ```
 ## Orthotropic power law
 
-[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/orthotropic_rheology.png|width=400px]]
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/orthotropic-rheology.png|width=400px]]
 
 ```python
 import numpy as np
