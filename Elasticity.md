@@ -1,6 +1,6 @@
 Elastic constitutive equations are given in forward ${\bf E}({\bf S})$ form and inverse ${\bf S}({\bf E})$ form, where $\bf{E}$ and $\bf{S}$ are the 3x3 strain and stress tensors, respectively.
 <br>
-Note that ${\bf E}$ is to be distinguished from the enhancement-factor matrix $E_{ij}$ used elsewhere.
+Note that ${\bf E}$ is to be distinguished from the [enhancement-factor tensor](https://github.com/nicholasmr/specfab/wiki/Strainrate-enhancement-factors) $E_{ij}$ used elsewhere.
 
 ## Transversely isotropic linear elastic
 
