@@ -23,7 +23,7 @@ $$ {\bf M} = {\bf M_{\mathrm{LROT}}} + {\bf M_{\mathrm{DDRX}}} + {\bf M_{\mathrm
 ### Modes of deformation
 In the following, three modes of deformation/stress are used to demonstrate the effect of different fabric processes:
 <br><br>
-[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/deformation-modes.png|width=630px]]
+[[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/deformation-modes.png|width=600px]]
 
 ## Lattice rotation
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-LROT.gif|width=600px]]
@@ -39,11 +39,10 @@ $$
 
 The corresponding effect on the continuous c-axis distribution is modelled as a conservative advection process on the surface of the unit sphere:
 
-$$ \frac{\partial}{\partial t} \psi = -\nabla_{S^2}\cdot(\psi{\bf \dot{c}}) $$
-
-or
-
-$$ \frac{\partial}{\partial t} {\boldsymbol  \psi} = {\bf M_{\mathrm{LROT}}}{\boldsymbol \psi} \quad\text{(matrix representation)}, $$
+$$ \frac{\partial}{\partial t} \psi = -\nabla_{S^2}\cdot(\psi{\bf \dot{c}}) 
+\qquad\Longrightarrow\qquad
+\frac{\partial}{\partial t} {\boldsymbol  \psi} = {\bf M_{\mathrm{LROT}}}{\boldsymbol \psi} ,
+$$
 
 where ${\bf M_{\mathrm{LROT}}}$ is given analytically in [Rathmann et al. (2021)](https://doi.org/10.1017/jog.2020.117).
 
@@ -93,11 +92,11 @@ See also `demo/fabric-evolution`.
 
 DDRX is modelled as a orientation decay/production process on the unit sphere ([Placidi and others, 2010](https://doi.org/10.1007/s00161-009-0126-0)):
 
-$$ \frac{\partial}{\partial t} \psi = \Gamma\psi $$
-
-or
-
-$$ \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M_{\mathrm{DDRX}}}{\boldsymbol \psi} \quad\text{(matrix representation)}, $$
+$$ 
+\frac{\partial}{\partial t} \psi = \Gamma\psi 
+\qquad\Longrightarrow\qquad
+\frac{\partial}{\partial t} {\boldsymbol  \psi} = {\bf M_{\mathrm{DDRX}}}{\boldsymbol \psi} ,
+$$
 
 where the decay rate 
 
