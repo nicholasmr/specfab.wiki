@@ -150,32 +150,19 @@ for tt in np.arange(1,Nt):
 # To derive the a2 structure tensor at time-step tt, use sf.a2(nlm[tt,:]) (see the corresponding demo)
 ```
 
-<!--
-### Decay rate magnitude
-Lilien et al. (2022) proposed modelling the DDRX decay rate magnitude, ![decayratemag], as an Arrhenius activation function w.r.t. temperature `T`:
-
-><img src="https://render.githubusercontent.com/render/math?math=\large \displaystyle \Gamma_0=A\sqrt{\frac{\bf{D}:\bf{D}}{2}}\,\exp[-Q/(RT)]">
-
-where `D` is the strain-rate tensor and `R` the gas constant. Specfab provides this function through `Gamma0 = sf.Gamma0(D, T, A, Q)`.
-
-By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/ddrx-calibrate-gamma0`), it is possible to constrain these parameters using the classical Nye (zero-order) model for a dome:
-
-[[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-calibrate-gamma0/calibrate-ddrx-L8-EDC.png|width=700px]]
--->
-
 ## Continous dynamic recrystallization (CDRX) 
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-CDRX.gif|width=600px]]
 
-Polygonization (rotation recrystallization, CDRX) accounts for the division of grains along internal sub-grain boundaries when exposed to bending stresses. In effect, CDRX reduces the average grain size upon grain division but does not necessarily change the orientation fabric much ([Alley, 1992](https://doi.org/10.3189/S0022143000003658)). The model follows [Gödert (2003)](https://doi.org/10.1007/s001610050095) by approximating the effect of CDRX on the orientation of grains as a Laplacian diffusive process (although such model will conserve the total number of c-axes/grains)
+Polygonization (rotation recrystallization, CDRX) accounts for the division of grains along internal sub-grain boundaries when exposed to bending stresses. In effect, CDRX reduces the average grain size upon grain division but does not necessarily change the orientation fabric much ([Alley, 1992](https://doi.org/10.3189/S0022143000003658)). The model follows [Gödert (2003)](https://doi.org/10.1007/s001610050095) by approximating the effect of CDRX on the orientation of grains as a Laplacian diffusive process (although such model will conserve the total number of c-axes/grains):
 
-$$\frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi $$
+$$
+\frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi 
+\qquad\Longrightarrow\qquad
+\frac{\partial}{\partial t} {\boldsymbol  \psi} = {\bf M_{\mathrm{CDRX}}}{\boldsymbol \psi} .
+$$
 
-or
-
-$$ \frac{\partial}{\partial t} {\boldsymbol\psi} = {\bf M_{\mathrm{CDRX}}}{\boldsymbol\psi} \quad\text{(matrix representation)}. $$
-
-To model CDRX, add the CDRX contribution to the total fabric operator ${\bf M}$ (like in the above examples):
+To model CDRX, add the following contribution to the total fabric operator ${\bf M}$ (see above examples):
 ```python
 M += Lambda*sf.M_CDRX(nlm)
 ```
@@ -194,11 +181,11 @@ which grows with time; e.g. the left-hand panel in in the above animation shows 
 If the expansion series is truncated at $l=L$, then $l{\gt}L$ modes cannot evolve, and the truncated solution will reach an unphysical quasi-steady state. To prevent this, regularization must be introduced.
 Specfab uses Laplacian hyper diffusion for regularization
 
-$$ \frac{\partial}{\partial t} \psi_l^m={\nu}[l(l+1)]^{k}\psi_l^m $$
-
-or
-
-$$ \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M_{\mathrm{REG}}} {\boldsymbol \psi} \quad\text{(matrix representation)} $$
+$$ 
+\frac{\partial}{\partial t} \psi_l^m={\nu}[l(l+1)]^{k}\psi_l^m 
+\qquad\Longrightarrow\qquad
+\frac{\partial}{\partial t} {\boldsymbol  \psi} = {\bf M_{\mathrm{REG}}}{\boldsymbol \psi} 
+$$
 
 that can be added to the fabric evolution operator ${\bf M}$ as follows:
 ```python
