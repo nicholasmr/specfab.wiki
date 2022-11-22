@@ -76,10 +76,10 @@ nlm[0,0] = 1/np.sqrt(4*np.pi) # Normalized ODF at t=0
 ### Euler integration of lattice rotation + regularization
 for tt in np.arange(1,Nt):
     nlm_prev    = nlm[tt-1,:] # Previous solution
-    M_LATROT = sf.dndt_LATROT(nlm_prev, D,W) # Lattice rotation operator (nlm_len x nlm_len matrix)
-    M_REG    = sf.dndt_REG(nlm_prev, D)      # Regularization operator (nlm_len x nlm_len matrix)
-    M        = M_LATROT + M_REG
-    nlm[tt,:] = nlm_prev + dt*np.matmul(M, nlm_prev) # Complete Euler step
+    M_LROT = sf.M_LROT(nlm_prev, D, W) # Lattice rotation operator (nlm_len x nlm_len matrix)
+    M_REG  = sf.M_REG(nlm_prev, D)     # Regularization operator   (nlm_len x nlm_len matrix)
+    M      = M_LROT + M_REG
+    nlm[tt,:] = nlm_prev + dt*np.matmul(M, nlm_prev) # Euler step
     nlm[tt,:] = sf.apply_bounds(nlm[tt,:]) # Apply spectral bounds if needed
 
 # To plot the ODF at time-step tt, use plot_ODF(nlm[tt,:], lm, ax, geo) (see the corresponding demo)
@@ -143,7 +143,7 @@ nlm[0,0] = 1/np.sqrt(4*np.pi) # Normalized ODF at t=0
 ### Euler integration of DDRX
 for tt in np.arange(1,Nt):
     nlm_prev = nlm[tt-1,:] # Previous solution
-    M = Gamma0 * sf.dndt_DDRX(nlm_prev, S) # DDRX operator (nlm_len x nlm_len matrix)
+    M = Gamma0 * sf.M_DDRX(nlm_prev, S) # DDRX operator (nlm_len x nlm_len matrix)
     nlm[tt,:] = nlm_prev + dt*np.matmul(M, nlm_prev) # Complete Euler step
     nlm[tt,:] = sf.apply_bounds(nlm[tt,:]) # Apply spectral bounds if needed    
 
@@ -178,7 +178,7 @@ $$ \frac{\partial}{\partial t} {\boldsymbol\psi} = {\bf M_{\mathrm{CDRX}}}{\bold
 
 To model CDRX, add the CDRX contribution to the total fabric operator ${\bf M}$ (like in the above examples):
 ```python
-M += Lam*sf.dndt_CDRX(nlm)
+M += Lam*sf.M_CDRX(nlm)
 ```
 where `Lam` (i.e. $\Lambda$) is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. [(Richards et al., 2021)](https://doi.org/10.1016/j.epsl.2020.116718).
 
@@ -203,10 +203,10 @@ $$ \frac{\partial}{\partial t} {\boldsymbol \psi} = {\bf M_{\mathrm{REG}}} {\bol
 
 that can be added to the fabric evolution operator ${\bf M}$ as follows:
 ```python
-M += sf.dndt_REG(nlm, D)
+M += sf.M_REG(nlm, D)
 ```
 This allows the growth of high wavenumber modes to be disproportionately damped (green line compared to red line in animation above).
-However, `sf.dndt_REG()` is currently only calibrated for $L = 4,6,8,20$ &mdash; that is, optimal values of $\nu$ and $k$ are only available for these truncations.
+However, `sf.M_REG()` is currently only calibrated for $L = 4,6,8,20$ &mdash; that is, optimal values of $\nu$ and $k$ are only available for these truncations.
 
 As a rule of thumb, regularization affects the highest and next-highest modes $l{\geq}L-2$ and can therefore not be expected to evolve freely. 
 This, in turn, means that e.g. [structure tensors](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) (`a2` and `a4`) and directional [enhancement factors](https://github.com/nicholasmr/specfab/wiki/Strainrate-enhancement-factors) ( $E_{ij} $) will be affected unless $L{\geq}8$ is chosen. For further details, see `tests/calibrate-regularization`.
