@@ -178,9 +178,9 @@ $$ \frac{\partial}{\partial t} {\boldsymbol\psi} = {\bf M_{\mathrm{CDRX}}}{\bold
 
 To model CDRX, add the CDRX contribution to the total fabric operator ${\bf M}$ (like in the above examples):
 ```python
-M += Lam*sf.M_CDRX(nlm)
+M += Lambda*sf.M_CDRX(nlm)
 ```
-where `Lam` (i.e. $\Lambda$) is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. [(Richards et al., 2021)](https://doi.org/10.1016/j.epsl.2020.116718).
+where `Lambda` (i.e. $\Lambda$) is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. [(Richards et al., 2021)](https://doi.org/10.1016/j.epsl.2020.116718).
 
 ## Regularization
 
