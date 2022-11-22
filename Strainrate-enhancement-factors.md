@@ -1,4 +1,3 @@
-## Definition 
 If polycrystals are modeled as an ensemble of interactionless monocrystals that have a transversely isotropic rheology (characterized by the directional longitudinal and shear enhancements $E_{cc}$ and $E_{ca}$)
 then bulk, directional strain-rate enhancement factors can be calculated given [structure tensors](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) `a2` and `a4` ([Rathmann and Lilien, 2021](https://doi.org/10.1017/jog.2021.88)).
 
