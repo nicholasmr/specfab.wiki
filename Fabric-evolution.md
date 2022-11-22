@@ -28,7 +28,7 @@ In the following, three modes of deformation/stress are used to demonstrate the 
 ## Lattice rotation
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-LROT.gif|width=600px]]
 
-The strain-induced rotation of c-axes is modelled given the (local) velocity gradient tensor $\nabla {\bf u}$ [(Svendsen and Hutter, 1996)](https://doi.org/10.3189/S0260305500013525).
+The strain-induced rotation of c-axes is modelled given the (local) velocity gradient tensor $\nabla {\bf u}$ ([Svendsen and Hutter, 1996](https://doi.org/10.3189/S0260305500013525)).
 The model is a kinematic model in the sense that c-axes rotate in response to the bulk rate of stretching, ${\bf D}$, and spin, ${\bf W}$, thereby allowing the detailed microscopic stress and strain rate fields to be neglected and hence interactions between neighbouring grains to be disregarded.
 By moreover requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), the rotation of a single c-axis (c-axis velocity field on the unit sphere) can be modelled as 
 
@@ -91,7 +91,7 @@ See also `demo/fabric-evolution`.
 ## Discontinous dynamic recrystallization (DDRX) 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-DDRX.gif|width=600px]]
 
-DDRX is modelled as a orientation decay/production process on the unit sphere [(Placidi and others, 2010)](https://doi.org/10.1007/s00161-009-0126-0):
+DDRX is modelled as a orientation decay/production process on the unit sphere ([Placidi and others, 2010](https://doi.org/10.1007/s00161-009-0126-0)):
 
 $$ \frac{\partial}{\partial t} \psi = \Gamma\psi $$
 
@@ -168,7 +168,7 @@ By tuning `A` and `Q` against observed EPICA Dome C measured fabrics (see `demo/
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-CDRX.gif|width=600px]]
 
-Polygonization (rotation recrystallization, CDRX) accounts for the division of grains along internal sub-grain boundaries when exposed to bending stresses. In effect, CDRX reduces the average grain size upon grain division but does not necessarily change the orientation fabric much [(Alley, 1992)](https://doi.org/10.3189/S0022143000003658). The model follows [Gödert (2003)](https://doi.org/10.1007/s001610050095) by approximating the effect of CDRX on the orientation of grains as a Laplacian diffusive process (although such model will conserve the total number of c-axes/grains)
+Polygonization (rotation recrystallization, CDRX) accounts for the division of grains along internal sub-grain boundaries when exposed to bending stresses. In effect, CDRX reduces the average grain size upon grain division but does not necessarily change the orientation fabric much ([Alley, 1992](https://doi.org/10.3189/S0022143000003658)). The model follows [Gödert (2003)](https://doi.org/10.1007/s001610050095) by approximating the effect of CDRX on the orientation of grains as a Laplacian diffusive process (although such model will conserve the total number of c-axes/grains)
 
 $$\frac{\partial}{\partial t} \psi = \Lambda\nabla^2\psi $$
 
@@ -180,7 +180,7 @@ To model CDRX, add the CDRX contribution to the total fabric operator ${\bf M}$ 
 ```python
 M += Lambda*sf.M_CDRX(nlm)
 ```
-where `Lambda` (i.e. $\Lambda$) is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. [(Richards et al., 2021)](https://doi.org/10.1016/j.epsl.2020.116718).
+where `Lambda` (i.e. $\Lambda$) is the CDRX rate-factor magnitude that possibly depends on temperature, stress, strain-rate, etc. ([Richards et al., 2021](https://doi.org/10.1016/j.epsl.2020.116718)).
 
 ## Regularization
 
