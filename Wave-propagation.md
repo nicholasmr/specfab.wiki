@@ -1,8 +1,17 @@
 ## Elastic wave velocities
 
-The elastic quasi P- and S-wave velocities permitted in an arbitrary anisotropic polycrystal (arbitrary ODF), composed of transversely isotropic grains can be determined for any linear combination (weight `alpha`) of Voigt and Reuss homogenization schemes ([Rathmann et al., 2022](https://doi.org/10.1098/rspa.2022.0574)).
+Elastic P and S plan-wave velocities permitted in an arbitrary anisotropic polycrystal (arbitrary ODF) can be determined for any linear combination of the Voigt and Reuss homogenization schemes by solving for the eigenvalues of the acoustic tensor (see [Rathmann et al., 2022](https://doi.org/10.1098/rspa.2022.0574)):
+
+$$
+{\bf {Q}}({\boldsymbol \psi},\alpha,\lambda,\mu,\hat{\lambda},\hat{\mu},\hat{\gamma}) = (1-\alpha){\bf Q_{\mathrm{Reuss}}} + \alpha{\bf Q_{\mathrm{Voigt}}} \quad\text{(Acoustic tensor)} .
+$$
+
+The Voigt scheme ( $\alpha=1$ ) assumes the strain field is homogeneous over the polycrystal scale, whereas the Reuss scheme ( $\alpha=0 $) assumes the stress is homogeneous.
+Polycrystal grains are here modeled as [elastically transversely isotropic](https://github.com/nicholasmr/specfab/wiki/Elasticity#transversely-isotropic-linear-elastic), characterized by the five elastic constants $\lambda,\mu,\hat{\lambda},\hat{\mu},\hat{\gamma}$.
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso-elasticity-grain.png|width=200px]]
+
+### Example
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
