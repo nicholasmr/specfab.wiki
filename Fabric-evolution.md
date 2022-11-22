@@ -48,11 +48,11 @@ $$ \frac{\partial}{\partial t} {\boldsymbol  \psi} = {\bf M_{\mathrm{LROT}}}{\bo
 where ${\bf M_{\mathrm{LROT}}}$ is given analytically in [Rathmann et al. (2021)](https://doi.org/10.1017/jog.2020.117).
 
 ### c-axis velocity field 
-The below figure shows examples of the (normalized) c-axis velocity field in the case of (a) unconfined vertical pure shear, (b) confined vertical pure shear, and (c) vertical simple shear:
+The below figure shows examples of the (normalized) c-axis velocity field for the three modes of deformation considered:
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/latrot-caxis-velocity/latrot-caxis-velocity.png|width=600px]]
 
-### Code example
+### Example
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
@@ -112,14 +112,14 @@ $$
 
 The average deformability depends on the instantaneous fabric state (specifically, [structure tensors](https://github.com/nicholasmr/specfab/wiki/Spectral-basis) `a2` and `a4`), making the corresponding matrix problem nonlinear by conserving the total number of c-axes (grains), the latter arguably a crude approximation (see [Rathmann and Lilien (2021)](https://doi.org/10.1017/jog.2021.88) for further details).
 
-### Normalized decay rate
+### Decay rate
 
 The normalized DDRX decay rate $\Gamma/\Gamma_0 = D - \langle D \rangle$ is an orientation dependent field that favours grain nucleation (orientation production) in the directions where the resolved basal-plane shear stress is maximal (and orientation decay elsewhere). 
-The below figure (see also `demo/ddrx-decayrate`) shows the normalized decay rate in the case of (a) unconfined vertical pure shear, (b) confined vertical pure shear, and (c) vertical simple shear (for details see [Rathmann and Lilien (2021)](https://doi.org/10.1017/jog.2021.88)):
+The below figure (see also `demo/ddrx-decayrate`) shows the normalized decay rate for the three modes of deformation considered (for details see [Rathmann and Lilien (2021)](https://doi.org/10.1017/jog.2021.88)):
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/ddrx-decayrate/ddrx-decayrate.png|width=600px]]
 
-### Code example
+### Example
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
