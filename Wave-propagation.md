@@ -1,4 +1,6 @@
-## Elastic wave velocities
+# Elastic waves
+
+## Transversely isotropic grains
 
 Elastic P and S plan-wave velocities permitted in an arbitrary anisotropic polycrystal (arbitrary ODF) can be determined for any linear combination of the Voigt and Reuss homogenization schemes by solving for the eigenvalues of the acoustic tensor (see [Rathmann et al., 2022](https://doi.org/10.1098/rspa.2022.0574)):
 
@@ -7,6 +9,7 @@ $$
 $$
 
 The Voigt scheme ( $\alpha=1$ ) assumes the strain field is homogeneous over the polycrystal scale, whereas the Reuss scheme ( $\alpha=0 $) assumes the stress is homogeneous.
+
 Polycrystal grains are here modeled as [elastically transversely isotropic](https://github.com/nicholasmr/specfab/wiki/Elasticity#transversely-isotropic-linear-elastic), characterized by the five elastic constants $\lambda,\mu,\hat{\lambda},\hat{\mu},\hat{\gamma}$.
 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/images/traniso-elasticity-grain.png|width=200px]]
@@ -37,6 +40,6 @@ theta, phi = np.deg2rad(90), np.deg2rad(0) # wave-vector direction (colat, lon)
 Vi = sf.Vi_elastic(nlm, alpha, lam,mu,Elam,Emu,Egam, omega, rho, theta,phi) # phase velocities (V_S1,V_S2,V_P) 
 ```
 
-## Electromagnetic wave velocities
+# Electromagnetic waves
 
 N/A, to be updated.
