@@ -20,6 +20,7 @@ lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case, though spe
 # Elam,Emu,Egam: anisotropic Lame enhancement factors (see figure above)
 # m:             rotational symmetry axis
 lam,mu,Elam,Emu,Egam = sf.Cij_to_Lame(C11,C33,C55,C12,C13) # Get Lame parameters from unique stiffness matrix entries
+m = [0,0,1] # m = z axis
 S = sf.stress_of_strain__tranisotropic(E, lam,mu, Elam,Emu,Egam,m)
 E = sf.strain_of_stress__tranisotropic(S, lam,mu, Elam,Emu,Egam,m)
 ```
