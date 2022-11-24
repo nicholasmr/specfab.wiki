@@ -27,4 +27,4 @@ E = sf.strain_of_stress__tranisotropic(S, lam,mu, Elam,Emu,Egam,m)
 
 ## Orthotropic linear elastic
 
-N/A, to be updated.
+Not yet available
