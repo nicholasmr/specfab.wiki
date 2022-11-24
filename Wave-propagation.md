@@ -42,8 +42,14 @@ Vi = sf.Vi_elastic(nlm, alpha, lam,mu,Elam,Emu,Egam, omega, rho, theta,phi) # ph
 
 ## Orthotropic grains
 
-N/A, to be updated.
+Not yet available
 
 # Electromagnetic waves
 
-N/A, to be updated.
+## Transversely isotropic grains
+
+Not yet available
+
+## Orthotropic grains
+
+Not yet available
