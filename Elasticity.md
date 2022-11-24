@@ -24,3 +24,7 @@ m = [0,0,1] # m = z axis
 S = sf.stress_of_strain__tranisotropic(E, lam,mu, Elam,Emu,Egam,m)
 E = sf.strain_of_stress__tranisotropic(S, lam,mu, Elam,Emu,Egam,m)
 ```
+
+## Orthotropic linear elastic
+
+N/A, to be updated.
