@@ -34,7 +34,7 @@ alpha = 0.5 # Voigt--Reuss weight; 0.5 = Hill average
 # Phase velocities
 omega = 10 # rad per second
 theta, phi = np.deg2rad(90), np.deg2rad(0) # wave-vector direction (colat, lon)
-V_i = sf.Vi_elastic(nlm, alpha, lam,mu,Elam,Emu,Egam, omega, rho, theta,phi) # phase velocities (V_S1,V_S2,V_P) 
+Vi = sf.Vi_elastic(nlm, alpha, lam,mu,Elam,Emu,Egam, omega, rho, theta,phi) # phase velocities (V_S1,V_S2,V_P) 
 ```
 
 ## Electromagnetic wave velocities
