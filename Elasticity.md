@@ -19,7 +19,7 @@ lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case, though spe
 # lam,mu:        isotropic Lame parameters
 # Elam,Emu,Egam: anisotropic Lame enhancement factors (see figure above)
 # m:             rotational symmetry axis
-lam,mu,Elam,Emu,Egam = sf.Cij_to_Lame_transisotropic(C11,C33,C55,C12,C13) # Get Lame parameters from unique stiffness matrix entries
+lam,mu,Elam,Emu,Egam = sf.Cij_to_Lame_tranisotropic(C11,C33,C55,C12,C13) # Get Lame parameters from unique stiffness matrix entries
 m = [0,0,1] # m = z axis
 S = sf.elas_rev__tranisotropic(E, lam,mu, Elam,Emu,Egam,m)
 E = sf.elas_fwd__tranisotropic(S, lam,mu, Elam,Emu,Egam,m)
