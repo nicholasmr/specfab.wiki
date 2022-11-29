@@ -1,4 +1,4 @@
-Different anisotropic power-law rheologies are supported in both forward ${\bf D}({\bf S})$ form and inverse ${\bf S}({\bf D})$ form, where $\bf{D}$ and $\bf{S}$ are the 3x3 strain-rate and deviatoric stress tensors, respectively.
+Different anisotropic power-law rheologies are supported in both forward ${\bf D}({\bf S})$ form and inverse/reverse ${\bf S}({\bf D})$ form, where $\bf{D}$ and $\bf{S}$ are the 3x3 strain-rate and deviatoric stress tensors, respectively.
 
 ## Transversely isotropic power law
 
@@ -17,8 +17,8 @@ lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case, though spe
 # Emm: bulk enhancement for compression along m
 # Emt: bulk enhancement for shear in the plane perpendicular to m
 # ... where Emm and Emt can be calculated using sf.Eeiej() (see corresponding demo)
-D = sf.eps_of_tau__tranisotropic(S, A, n, m, Emm, Emt) 
-S = sf.tau_of_eps__tranisotropic(D, A, n, m, Emm, Emt) 
+D = sf.rheo_fwd__tranisotropic(S, A, n, m, Emm, Emt) 
+S = sf.rheo_rev__tranisotropic(D, A, n, m, Emm, Emt) 
 ```
 ## Orthotropic power law
 
@@ -37,18 +37,17 @@ lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case, though spe
 # Eij:      bulk enhancement factor matrix (for a definition, see demo for sf.Eeiej())
 #---------------------
 # Full (unapproximated) rheology
-D = sf.eps_of_tau__orthotropic(S, A, n, m1,m2,m3, Eij) 
-S = sf.tau_of_eps__orthotropic(D, A, n, m1,m2,m3, Eij) 
+D = sf.rheo_fwd__orthotropic(S, A, n, m1,m2,m3, Eij) 
+S = sf.rheo_rev__orthotropic(D, A, n, m1,m2,m3, Eij) 
 #---------------------
 # Martin's approximation
-D = sf.eps_of_tau__orthotropic_Martin(S, A, n, m1,m2,m3, Eij) 
-S = sf.tau_of_eps__orthotropic_Martin(D, A, n, m1,m2,m3, Eij) 
+D = sf.rheo_fwd__orthotropic_Martin(S, A, n, m1,m2,m3, Eij) 
+S = sf.rheo_rev__orthotropic_Martin(D, A, n, m1,m2,m3, Eij) 
 #---------------------
 # Pettit's approximation
-D = sf.eps_of_tau__orthotropic_Pettit(S, A, n, m1,m2,m3, Eij) 
-S = sf.tau_of_eps__orthotropic_Pettit(D, A, n, m1,m2,m3, Eij) 
+D = sf.rheo_fwd__orthotropic_Pettit(S, A, n, m1,m2,m3, Eij) 
+S = sf.rheo_rev__orthotropic_Pettit(D, A, n, m1,m2,m3, Eij) 
 ```
-
 
 ## Validation for glacier ice
 By combining the orthotropic rheology with calculated [[directional enhancement factors|Strainrate-enhancement-factors]] for a unidirectional fabric (perfectly aligned c-axes), observed strain-rate enhancements along the axis of compression ( $v$ ) on glacier ice-core samples can be reproduced ([Rathmann and Lilien, 2022](https://doi.org/10.1017/jog.2022.33)):
