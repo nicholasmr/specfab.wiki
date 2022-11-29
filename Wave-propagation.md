@@ -29,7 +29,7 @@ nlm[:] = sf.a4_to_nlm(a4) # l=2,4 expansion coefficients for corresponding ODF (
 # Physical parameters
 rho = 917 # density of ice
 C11,C33,C55,C12,C13 = 14.060e9, 15.240e9, 3.060e9, 7.150e9, 5.880e9 # Bennett (1968) monocrystal stiffnesses for glacier ice
-lam,mu,Elam,Emu,Egam = sf.Cij_to_Lame(C11,C33,C55,C12,C13) # Get Lame parameters from stiffness tensor entries
+lam,mu,Elam,Emu,Egam = sf.Cij_to_Lame_tranisotropic(C11,C33,C55,C12,C13) # Get Lame parameters from stiffness tensor entries
 
 # Homogenization scheme
 alpha = 0.5 # Voigt--Reuss weight; 0.5 = Hill average
