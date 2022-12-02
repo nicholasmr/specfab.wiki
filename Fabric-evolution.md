@@ -29,13 +29,25 @@ In the following, three modes of deformation/stress are used to demonstrate the 
 [[https://raw.githubusercontent.com/nicholasmr/specfab/main/demo/fabric-evolution/animation-LROT.gif|width=600px]]
 
 The strain-induced rotation of c-axes is modelled given the (local) velocity gradient tensor $\nabla {\bf u}$ ([Svendsen and Hutter, 1996](https://doi.org/10.3189/S0260305500013525)).
-The model is a kinematic model in the sense that c-axes rotate in response to the bulk rate of stretching, ${\bf D}$, and spin, ${\bf W}$, thereby allowing the detailed microscopic stress and strain rate fields to be neglected and hence interactions between neighbouring grains to be disregarded.
-By moreover requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), the rotation of a single c-axis (c-axis velocity field on the unit sphere) can be modelled as 
+The model is a kinematic model in the sense that c-axes rotate in response to the bulk rate of stretching, ${\bf D}$, and spin, ${\bf W}$, thereby allowing the detailed microscopic stress and strain rate fields to be neglected and hence interactions between neighboring grains to be disregarded.
+The modelled c-axes are taken to rotate with the bulk continuum spin ( ${\bf W}$ ), plus some plastic spin correction ( ${\bf W}_{\mathrm{p}}$ ), so that the c-axis velocity field on the unit sphere is
 
 $$
-{\bf \dot{c}} = ({\bf W}-{\bf D}\cdot{\bf c}\otimes{\bf c} + {\bf c}\otimes{\bf c}\cdot{\bf D}) \cdot {\bf c} \quad\text{where}\quad {\bf \dot{c}} = \frac{\partial}{\partial t}{\bf c}\quad\text{(c-axis velocity field)}
+{\bf \dot{c}} = ({\bf W} + {\bf W}_{\mathrm{p}}) \cdot {\bf c} \quad\text{(c-axis velocity field)}
+,
+$$
+
+where the plastic spin generally depends on ${\bf D}$ to lowest and second-lowest order as (Wang, 1969; [Aravas, 1994](https://www.doi.org/10.1088/0965-0393/2/3A/005)) 
+
+$$
+{\bf W}_{\mathrm{p}} = 
+\iota({\bf c}\otimes{\bf c}\cdot{\bf D} - {\bf D}\cdot{\bf c}\otimes{\bf c})
++
+\zeta({\bf c}\otimes{\bf c}\cdot{\bf D}^2 - {\bf D}^2\cdot{\bf c}\otimes{\bf c})
 .
 $$
+
+By requiring that basal planes preserve their orientation when subject to simple shear (like a deck of cards), it can be shown that $\iota=1$ and $\zeta=0$.
 
 The corresponding effect on the continuous c-axis distribution is modelled as a conservative advection process on the surface of the unit sphere:
 
@@ -74,8 +86,9 @@ nlm[0,0] = 1/np.sqrt(4*np.pi) # Normalized ODF at t=0
 
 ### Euler integration of lattice rotation + regularization
 for tt in np.arange(1,Nt):
-    nlm_prev    = nlm[tt-1,:] # Previous solution
-    M_LROT = sf.M_LROT(nlm_prev, D, W) # Lattice rotation operator (nlm_len x nlm_len matrix)
+    nlm_prev = nlm[tt-1,:] # Previous solution
+    iota, zeta = 1, 0 # "Deck of cards" behavior 
+    M_LROT = sf.M_LROT(nlm_prev, D, W, iota, zeta) # Lattice rotation operator (nlm_len x nlm_len matrix) 
     M_REG  = sf.M_REG(nlm_prev, D)     # Regularization operator   (nlm_len x nlm_len matrix)
     M      = M_LROT + M_REG
     nlm[tt,:] = nlm_prev + dt*np.matmul(M, nlm_prev) # Euler step
