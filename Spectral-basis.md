@@ -66,8 +66,22 @@ a6 = sf.a6(nlm) # nlm back to a6
 print('a6 is: ', a6)
 ```
 
-### Deriving `nlm` from c-axis data (measurements)
-To determine `nlm` given a discrete dataset of c-axis orientations, the above approach for `a6` is to be preferred as it contains more information about the fine-scale ODF structure (i.e. expansion coefficients $\psi_l^m$ for `l<=6`, which includes the information contained both in `a2` and `a4`).
+### Derive `nlm` from c-axis data (measurements)
+To determine `nlm` given a discrete dataset of c-axis orientations, the above approach for `a6` is to be preferred as it contains more information about the fine-scale ODF structure (i.e. expansion coefficients $\psi_l^m$ for $l\leq 6$, which includes the information contained both in `a2` and `a4`).
+
+```python
+import numpy as np
+from specfabpy import specfabpy as sf
+lm, nlm_len = sf.init(6) 
+
+# Pseuso-code -- replace with you own array/list of measured c-axes
+# caxes = [[c1x,c1y,c1z], [c2x,c2y,c2z], ...] 
+
+a6 = np.zeros((3,3,3,3,3,3))
+for c in caxes
+    a6 += np.einsum('i,j,k,l,m,n', c,c,c,c,c,c) # sixth outer product of c with itself
+a6 /= len(caxes) # normalize by number of c-axes (grains)
+```
 
 ## ODF rotation
 Rotating an ODF, given in terms of `nlm`, by `theta` about the y-axis (in the x-z plane) followed by `phi` about the z-axis (in the x-y plane) can accomplished by
