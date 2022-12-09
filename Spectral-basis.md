@@ -74,7 +74,7 @@ import numpy as np
 from specfabpy import specfabpy as sf
 lm, nlm_len = sf.init(6) 
 
-# Pseuso-code -- replace with you own array/list of measured c-axes
+# Pseuso-code -- replace with your own array/list of measured c-axes
 # caxes = [[c1x,c1y,c1z], [c2x,c2y,c2z], ...] 
 
 a6 = np.zeros((3,3,3,3,3,3))
