@@ -1,6 +1,6 @@
 ## ODF expansion 
 
-The grain number distribution is in orientation space is 
+The grain c-axis number distribution is in orientation space is 
 
 $$ \psi(\theta,\phi)=\sum_{l=0}^{L}\sum_{m=-l}^{l}\psi_{l}^{m}Y_{l}^{m}(\theta,\phi) $$
 
@@ -14,48 +14,60 @@ $$
 {\boldsymbol \psi} = \left[\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4},\cdots,\psi_L^{-L},\cdots,\psi_L^{L}\right]
 $$
 
-The second- and fourth-order structure tensors, `a2` and `a4`, are
+The second-, fourth- and sixth-order structure tensors (`a2`, `a4`, `a6`) are
 
-$$ {\bf a}^{(2)}=\frac{1}{N}\sum_i^N{\bf c}_i\otimes{\bf c}_i $$
-
-$$ {\bf a}^{(4)}=\frac{1}{N}\sum_i^N{\bf c}_i\otimes{\bf c}_i\otimes{\bf c}_i\otimes{\bf c}_i $$
+$$ 
+{\bf a}^{(2)}=\frac{1}{N}\sum_i^N {\bf c}_i\otimes{\bf c}_i 
+,\quad 
+{\bf a}^{(4)}=\frac{1}{N}\sum_i^N ({\bf c}_i\otimes)^4
+,\quad 
+{\bf a}^{(6)}=\frac{1}{N}\sum_i^N ({\bf c}_i\otimes)^6
+$$
 
 ## Spectral and tensorial representations
 
-Converting between spectral and tensorial representations is a linear problem in the sense that
+Converting between spectral and tensorial representations is a linear problem in the sense that (for all $m$)
 
-$$ {\bf a}^{(2)} = {\bf f}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2}) $$
+$$ {\bf a}^{(2)} = {\bf f}(\psi_0^0,\psi_2^{m})
+,\quad
+{\bf a}^{(4)} = {\bf g}(\psi_0^0,\psi_2^{m},\psi_4^{m}) 
+,\quad
+{\bf a}^{(6)} = {\bf h}(\psi_0^0,\psi_2^{m},\psi_4^{m},\psi_6^{m}) 
+$$
 
-$$ {\bf a}^{(4)} = {\bf g}(\psi_0^0,\psi_2^{-2},\psi_2^{-1},\psi_2^{0},\psi_2^{1},\psi_2^{2},\psi_4^{-4},\cdots,\psi_4^{4}) $$
-
-where `f` and `g` are linear in their arguments.
+where `f`, `g` and `h` are linear in their arguments.
 
 The below code example shows how this is done in practice using specfab:
 
 ```python
 import numpy as np
 from specfabpy import specfabpy as sf
-lm, nlm_len = sf.init(4) # L=4 truncation is sufficient in this case
+lm, nlm_len = sf.init(6) # L=6 truncation is sufficient in this case
 nlm = np.zeros((nlm_len), dtype=np.complex64) # array of expansion coefficients
 
-# a2 to nlm
+### a2 to nlm
 a2 = np.diag([0.0,0.25,0.75]) # any second-order structure tensor (not necessarily diagonal)
-nlm[:6] = sf.a2_to_nlm(a2) # l=2 expansion coefficients for corresponding ODF (a2 is normalized)
-# nlm to a2 
-a2 = sf.a2(nlm) 
+nlm[:6] = sf.a2_to_nlm(a2) # Determine l=2 expansion coefficients of ODF (a2 is normalized)
+a2 = sf.a2(nlm) # nlm back to a2
 print('a2 is: ', a2)
 
-# a4 to nlm
+### a4 to nlm
 p = np.array([0,0,1]) # unidirectional fabric where all c-axes are aligned with the z-direction
-a4 = np.einsum('i,j,k,l', p,p,p,p) # a4 if ODF = deltafunc(r-p) 
-nlm[:] = sf.a4_to_nlm(a4) # l=2,4 expansion coefficients for corresponding ODF (a4 is normalized)
-# nlm to a4 
-a4 = sf.a4(nlm) 
+a4 = np.einsum('i,j,k,l', p,p,p,p) # a4 for ODF = deltafunc(r-p) 
+nlm[:15] = sf.a4_to_nlm(a4) # Determine l=2,4 expansion coefficients for ODF (a4 is normalized)
+a4 = sf.a4(nlm) # nlm to to a4 
 print('a4 is: ', a4)
+
+### a6 to nlm
+p = np.array([0,0,1]) # unidirectional fabric where all c-axes are aligned with the z-direction
+a6 = np.einsum('i,j,k,l,m,n', p,p,p,p,p,p) # a6 for ODF = deltafunc(r-p) 
+nlm[:] = sf.a6_to_nlm(a6) # Determine l=2,4 expansion coefficients for ODF (a6 is normalized)
+a6 = sf.a6(nlm) # nlm to to a6
+print('a6 is: ', a6)
 ```
 
 ### Deriving `nlm` from c-axis data (measurements)
-To determine `nlm` given a discrete dataset of c-axis orientations, use the above approach for `a4` since it contains more information about the fine-scale ODF structure (i.e. expansion coefficients $\psi_l^m$ for `l<=4`, which includes the information contained in `a2`).
+To determine `nlm` given a discrete dataset of c-axis orientations, the above approach for `a6` is to be preferred as it contains more information about the fine-scale ODF structure (i.e. expansion coefficients $\psi_l^m$ for `l<=6`, which includes the information contained both in `a2` and `a4`).
 
 ## ODF rotation
 Rotating an ODF, given in terms of `nlm`, by `theta` about the y-axis (in the x-z plane) followed by `phi` about the z-axis (in the x-y plane) can accomplished by
